@@ -1,0 +1,42 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #LABEL
+\*------------------------------------*/
+
+/**
+ * Label
+ * 1) Labels can sometimes be marked up as legends for field groups (i.e. radio field)
+ */
+.cn-c-label {
+  @include labelStyles;
+  margin-bottom: size(1);
+}
+
+.cn-c-label--inverted {
+  color: var(--cn-theme-color-content-knockout);
+}
+
+/**
+ * Label flag
+ * 1) A flag to mark whether or not a field is required
+ *    or optional. Currently a flag is only present
+ *    for optional fields
+ */
+.cn-c-label__flag {
+  @include cn-theme-typography-body-sm;
+}
+
+/**
+ * Label after
+ * 1) An empty slot for additional element to appear
+ *    to the right of the label text. Typically used
+ *    to present tooltips by the labels
+ * 2) Media query is for IE 11 browser only for label after alignment
+ */
+.cn-c-label__after {
+  display: inline-block;
+  position: relative;
+  top: 3px;
+  margin-left: size(1);
+}

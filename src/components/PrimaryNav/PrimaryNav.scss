@@ -1,0 +1,47 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #PRIMARY NAVIGATION
+\*------------------------------------*/
+
+/**
+ * Primary navigation existing in the header and maybe the footer
+ * 1) The outer <nav> wrapper of the primary navigation
+ * 2) Normally margin-top should not be used to space elements, but
+ *    the primary navigation is
+ */
+
+.cn-c-primary-nav {
+  display: flex;
+  align-items: center;
+
+  @media all and (min-width: $cn-bp-md) {
+    justify-content: flex-end;
+  }
+}
+
+/**
+ * Primary nav list
+ * 1) The actual list of nav items
+ */
+.cn-c-primary-nav__list {
+  @include reset;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: size(4);
+  z-index: var(--cn-z-index-200);
+
+  @media all and (min-width: $cn-bp-md) {
+    flex-direction: row;
+  }
+}
+
+/**
+ * Primary nav link
+ * 1) Individual link within each primary nav item
+ */
+.cn-c-primary-nav__link {
+  display: flex;
+  @include textLink;
+}

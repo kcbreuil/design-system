@@ -1,0 +1,37 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #COLOR UTILITY CLASSES
+\*------------------------------------*/
+
+/**
+ * Success utility
+ * 1) Forces color of text to be the success variable
+ */
+.cn-u-color-utility-success {
+  color: var(--cn-theme-color-content-utility-success) !important;
+}
+
+/**
+ * Error utility
+ * 1) Forces color of text to be the error variable
+ */
+.cn-u-color-utility-error {
+  color: var(--cn-theme-color-content-utility-error) !important;
+}
+
+/**
+ * Warning utility
+ * 1) Forces color of text to be the Warning variable
+ */
+.cn-u-color-utility-warning {
+  color: var(--cn-theme-color-content-utility-warning) !important;
+}
+
+/**
+ * Info utility
+ * 1) Forces color of text to be the Info variable
+ */
+.cn-u-color-utility-info {
+  color: var(--cn-theme-color-content-utility-information) !important;
+}

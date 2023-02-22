@@ -1,0 +1,22 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FIELDSET
+\*------------------------------------*/
+
+/**
+ * 1) Grouping of form fields with a legend
+ */
+.cn-c-fieldset {
+  @include fieldsetStyles;
+}
+
+/**
+ * Fieldset legend
+ */
+.cn-c-fieldset__legend {
+  @include legendReset;
+  @include cn-theme-typography-body;
+
+  margin-bottom: size(2);
+}

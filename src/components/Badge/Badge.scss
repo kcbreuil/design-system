@@ -1,0 +1,57 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #BADGE
+\*------------------------------------*/
+
+/**
+ * 1) Small block of color with messaging for the user inside
+ */
+.cn-c-badge {
+  display: inline-block;
+  padding-top: size(0.5);
+  padding-right: size(1);
+  padding-bottom: size(0.5);
+  padding-left: size(1);
+  color: var(--cn-theme-color-content-knockout);
+  background-color: var(--cn-theme-color-background-utility-information);
+  @include cn-theme-typography-label;
+  border-radius: var(--cn-theme-border-radius);
+}
+
+/**
+ * Disabled badge
+ * 1) Badge that indicates a disabled state
+ * 2) Ghost back the badge color
+ */
+.cn-c-badge--disabled {
+  opacity: 0.4; /* 2 */
+}
+
+/**
+ * Badge success
+ */
+.cn-c-badge--success {
+  background-color: var(--cn-theme-color-background-utility-success);
+}
+
+/**
+ * Badge warning
+ */
+.cn-c-badge--warning {
+  background-color: var(--cn-theme-color-background-utility-warning);
+}
+
+/**
+ * Badge error
+ */
+.cn-c-badge--error {
+  background-color: var(--cn-theme-color-background-utility-error);
+}
+
+/**
+ * Badge info
+ */
+.cn-c-badge--info {
+  background-color: var(--cn-theme-color-background-utility-information);
+}

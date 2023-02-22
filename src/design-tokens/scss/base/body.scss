@@ -1,0 +1,9 @@
+body {
+  @include cn-theme-typography-body();
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  color: var(--cn-theme-color-content-default);
+  background: var(--cn-theme-color-background-default);
+}

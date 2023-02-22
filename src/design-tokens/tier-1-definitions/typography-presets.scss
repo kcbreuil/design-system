@@ -1,0 +1,469 @@
+/*------------------------------------*\
+    #TYPOGRAPHY PRESETS
+\*------------------------------------*/
+
+/**
+ * Declare all preset values (font-family, font-weight, font-size, and line-height.
+ * Otherwise, typography utility overrides or BEM typography overrides won't
+ * completely override.
+ */
+
+//
+// Typography Preset 000 Series
+//
+
+//
+// Typography Preset 000: Normal, Bold & Light
+//
+@mixin cn-typography-preset-000($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-80) $important;
+  line-height: var(--cn-line-height-80) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-48) $important;
+      line-height: var(--cn-line-height-56) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-000-bold($important: null) {
+  @include cn-typography-preset-000($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-000-light($important: null) {
+  @include cn-typography-preset-000($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 001: Normal, Bold & Light
+//
+@mixin cn-typography-preset-001($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-64) $important;
+  line-height: var(--cn-line-height-72) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-40) $important;
+      line-height: var(--cn-line-height-48) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-001-bold($important: null) {
+  @include cn-typography-preset-001($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-001-light($important: null) {
+  @include cn-typography-preset-001($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 002: Normal, Bold & Light
+//
+@mixin cn-typography-preset-002($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-48) $important;
+  line-height: var(--cn-line-height-56) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-32) $important;
+      line-height: var(--cn-line-height-40) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-002-bold($important: null) {
+  @include cn-typography-preset-002($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-002-semibold($important: null) {
+  @include cn-typography-preset-002($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-002-light($important: null) {
+  @include cn-typography-preset-002($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 003: Normal, Bold & Light
+//
+@mixin cn-typography-preset-003($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-40) $important;
+  line-height: var(--cn-line-height-48) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-32) $important;
+      line-height: var(--cn-line-height-40) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-003-bold($important: null) {
+  @include cn-typography-preset-003($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-003-semibold($important: null) {
+  @include cn-typography-preset-003($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-003-light($important: null) {
+  @include cn-typography-preset-003($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 004: Normal, Bold & Light
+//
+@mixin cn-typography-preset-004($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-32) $important;
+  line-height: var(--cn-line-height-40) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-24) $important;
+      line-height: var(--cn-line-height-32) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-004-bold($important: null) {
+  @include cn-typography-preset-004($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-004-light($important: null) {
+  @include cn-typography-preset-004($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 005: Normal, Bold & Light
+//
+@mixin cn-typography-preset-005($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-24) $important;
+  line-height: var(--cn-line-height-32) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-20) $important;
+      line-height: var(--cn-line-height-28) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-005-bold($important: null) {
+  @include cn-typography-preset-005($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-005-light($important: null) {
+  @include cn-typography-preset-005($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 006: Normal, Bold & Light
+//
+@mixin cn-typography-preset-006($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-20) $important;
+  line-height: var(--cn-line-height-28) $important;
+}
+
+@mixin cn-typography-preset-006-bold($important: null) {
+  @include cn-typography-preset-006($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-006-light($important: null) {
+  @include cn-typography-preset-006($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 007: Normal, Bold & Light
+//
+@mixin cn-typography-preset-007($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-16) $important;
+  line-height: var(--cn-line-height-22) $important;
+}
+
+@mixin cn-typography-preset-007-bold($important: null) {
+  @include cn-typography-preset-007($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-007-light($important: null) {
+  @include cn-typography-preset-007($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 008: Normal, Bold & Light
+//
+@mixin cn-typography-preset-008($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-14) $important;
+  line-height: var(--cn-line-height-20) $important;
+}
+
+@mixin cn-typography-preset-008-bold($important: null) {
+  @include cn-typography-preset-008($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-008-light($important: null) {
+  @include cn-typography-preset-008($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 009: Normal, Bold & Light
+//
+@mixin cn-typography-preset-009($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-primary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-12) $important;
+  line-height: var(--cn-line-height-16) $important;
+}
+
+@mixin cn-typography-preset-009-bold($important: null) {
+  @include cn-typography-preset-009($important);
+  font-weight: var(--cn-font-weight-semibold) $important;
+}
+
+@mixin cn-typography-preset-009-light($important: null) {
+  @include cn-typography-preset-009($important);
+  font-weight: var(--cn-font-weight-light) $important;
+}
+
+//
+// Typography Preset 100 Series
+//
+
+//
+// Typography Preset 100: Normal, Bold & Light
+//
+@mixin cn-typography-preset-100($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-80) $important;
+  line-height: var(--cn-line-height-80) $important;
+  //text-transform: uppercase $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-48) $important;
+      line-height: var(--cn-line-height-56) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-100-bold($important: null) {
+  @include cn-typography-preset-100($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 101: Normal, Bold & Light
+//
+@mixin cn-typography-preset-101($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-64) $important;
+  line-height: var(--cn-line-height-72) $important;
+  //text-transform: uppercase $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-40) $important;
+      line-height: var(--cn-line-height-48) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-101-bold($important: null) {
+  @include cn-typography-preset-101($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 102: Normal, Bold & Light
+//
+@mixin cn-typography-preset-102($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-48) $important;
+  line-height: var(--cn-line-height-56) $important;
+  //text-transform: uppercase $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-32) $important;
+      line-height: var(--cn-line-height-40) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-102-bold($important: null) {
+  @include cn-typography-preset-102($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 103: Normal, Bold & Light
+//
+@mixin cn-typography-preset-103($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-40) $important;
+  line-height: var(--cn-line-height-48) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-32) $important;
+      line-height: var(--cn-line-height-40) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-103-bold($important: null) {
+  @include cn-typography-preset-103($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 104: Normal, Bold & Light
+//
+@mixin cn-typography-preset-104($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-32) $important;
+  line-height: var(--cn-line-height-40) $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-24) $important;
+      line-height: var(--cn-line-height-32) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-104-bold($important: null) {
+  @include cn-typography-preset-104($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 105: Normal, Bold & Light
+//
+@mixin cn-typography-preset-105($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-24) $important;
+  line-height: var(--cn-line-height-32) $important;
+  //text-transform: uppercase $important;
+
+  @if $responsive == true {
+    @media all and (max-width: calc($cn-bp-md - 1px)) {
+      font-size: var(--cn-font-size-20) $important;
+      line-height: var(--cn-line-height-28) $important;
+    }
+  }
+}
+
+@mixin cn-typography-preset-105-bold($important: null) {
+  @include cn-typography-preset-105($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 106: Normal, Bold & Light
+//
+@mixin cn-typography-preset-106($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-20) $important;
+  line-height: var(--cn-line-height-28) $important;
+  //text-transform: uppercase $important;
+}
+
+@mixin cn-typography-preset-106-bold($important: null) {
+  @include cn-typography-preset-106($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 107: Normal, Bold & Light
+//
+@mixin cn-typography-preset-107($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-16) $important;
+  line-height: var(--cn-line-height-22) $important;
+  //text-transform: uppercase $important;
+}
+
+@mixin cn-typography-preset-107-bold($important: null) {
+  @include cn-typography-preset-107($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 108: Normal, Bold & Light
+//
+@mixin cn-typography-preset-108($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-14) $important;
+  line-height: var(--cn-line-height-20) $important;
+  //text-transform: uppercase $important;
+}
+
+@mixin cn-typography-preset-108-bold($important: null) {
+  @include cn-typography-preset-108($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}
+
+//
+// Typography Preset 109: Normal, Bold & Light
+//
+@mixin cn-typography-preset-109($important: null, $responsive: true) {
+  font-family: var(--cn-font-family-secondary) $important;
+  font-weight: var(--cn-font-weight-regular) $important;
+  font-size: var(--cn-font-size-12) $important;
+  line-height: var(--cn-line-height-16) $important;
+  //text-transform: uppercase $important;
+}
+
+@mixin cn-typography-preset-109-bold($important: null) {
+  @include cn-typography-preset-109($important);
+  font-weight: var(--cn-font-weight-bold) $important;
+}

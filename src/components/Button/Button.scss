@@ -1,0 +1,268 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #BUTTON
+\*------------------------------------*/
+
+/**
+ * 1) Button or link that has functionality to it
+ * 2) Defaults to primary button
+ * 3) Margin 0 added becuase Safari has margin on the button
+ */
+.cn-c-button {
+  @include cn-theme-typography-label;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: size(1.5);
+  padding-right: size(5);
+  padding-bottom: size(1.5);
+  padding-left: size(5);
+  margin: 0;
+  border-width: var(--cn-theme-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-button-border-brand);
+  border-radius: var(--cn-theme-border-radius);
+  color: var(--cn-theme-color-button-content);
+  background-color: var(--cn-theme-color-button-background);
+  cursor: pointer;
+  transition: all var(--cn-anim-fade-quick) var(--cn-anim-ease);
+
+  &:hover {
+    color: var(--cn-theme-color-button-content-brand-hover);
+    border-color: var(--cn-theme-color-button-border-brand-hover);
+  }
+
+  &:focus {
+    background-color: transparent;
+  }
+
+  &:focus-visible {
+    @include focus;
+  }
+
+  /**
+   * Disabled buttons
+   */
+  &:disabled {
+    background: transparent;
+    border-color: var(--cn-theme-color-border-disabled);
+    color: var(--cn-theme-color-content-disabled);
+    cursor: not-allowed;
+
+    &:hover,
+    &:focus {
+      background: transparent;
+      border-color: var(--cn-theme-color-border-disabled);
+      color: var(--cn-theme-color-content-disabled);
+      transform: none;
+    }
+  }
+
+  /**
+   * Inverted button 
+   */
+  &.cn-c-button--inverted {
+    border-color: var(--cn-theme-color-border-brand-inverted);
+    color: var(--cn-theme-color-primary-foreground-inverted);
+
+    &:hover,
+    &:focus {
+      border-color: var(--cn-theme-color-border-brand-inverted-hover);
+      color: var(--cn-theme-color-primary-foreground-inverted-hover);
+    }
+  }
+}
+
+/**
+ * Primary button
+ * 1) Prominent button styles that should be applied to
+ *    the most important action of a page.
+ */
+.cn-c-button--primary {
+  border-color: var(--cn-theme-color-button-border-primary);
+  background-color: var(--cn-theme-color-button-primary-background);
+  color: var(--cn-theme-color-button-primary-content);
+
+  &:hover {
+    background-color: var(--cn-theme-color-button-primary-background-hover);
+    color: var(--cn-theme-color-button-primary-content-hover);
+  }
+
+  &:focus {
+    background-color: var(--cn-theme-color-button-primary-background-hover);
+    color: var(--cn-theme-color-button-primary-content-hover);
+  }
+
+  &:focus-visible {
+    @include focus;
+  }
+
+  &:disabled {
+    background-color: var(--cn-theme-color-disabled-background);
+    border-color: var(--cn-theme-color-border-disabled);
+    color: var(--cn-theme-color-button-primary-content-primary-disabled);
+
+    &:hover {
+      background-color: var(--cn-theme-color-disabled-background);
+      border-color: var(--cn-theme-color-border-disabled);
+      color: var(--cn-theme-color-content-disabled);
+    }
+  }
+
+  /**
+   * Inverted primary button 
+   */
+  &.cn-c-button--inverted {
+    color: var(--cn-theme-color-button-primary-content);
+    border-color: var(--cn-theme-color-button-border-primary);
+
+    &:hover,
+    &:focus {
+      color: var(--cn-theme-color-button-primary-content);
+      border-color: var(--cn-theme-color-button-border-primary);
+    }
+  }
+}
+
+/**
+ * Link Button
+ * 1) A button that is visually styled like a text link
+ */
+.cn-c-button--link {
+  @include textLink();
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background-color: transparent;
+
+  &:hover,
+  &:focus {
+    background-color: transparent;
+  }
+
+  /**
+   * Inverted link button 
+   */
+  &.cn-c-button--inverted {
+    @include TextLinkInverted();
+  }
+}
+
+/**
+ * Bare Button
+ * 1) A button that strips out borders, backgrounds, etc
+ * 2) Use for Close "X" buttons, tooltip icons, and other
+ */
+.cn-c-button--bare {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+
+  &:hover,
+  &:focus {
+    color: var(--cn-theme-color-primary-foreground-hover);
+    background-color: transparent;
+  }
+
+  /**
+   * Inverted bare button 
+   */
+  &.cn-c-button--inverted {
+    color: var(--cn-theme-color-primary-foreground-inverted);
+
+    &:hover,
+    &:focus {
+      color: var(--cn-theme-color-primary-foreground-inverted-hover);
+      background-color: transparent;
+    }
+  }
+}
+
+/**
+ * Small button
+ */
+.cn-c-button--sm {
+  @include cn-theme-typography-label-sm;
+  padding-top: size(0.5);
+  padding-right: size(1);
+  padding-bottom: size(0.5);
+  padding-left: size(1);
+}
+
+/**
+ * Large button
+ */
+.cn-c-button--lg {
+  @include cn-theme-typography-label-lg;
+  padding-top: size(2);
+  padding-right: size(5);
+  padding-bottom: size(2);
+  padding-left: size(5);
+}
+
+/**
+ * Full-width button
+ * 1) A block button fills 100% of the width of its container
+ */
+.cn-c-button--full-width {
+  width: 100%;
+}
+
+/**
+ * Button Icon
+ * 1) Set SVG icon fill to the current text color
+ * 2) Rotate loading icon
+ */
+.cn-c-button__icon {
+  fill: currentColor; /* 1 */
+
+  .cn-c-button.cn-is-loading & {
+    animation: rotateIcon 2s linear infinite; /* 2 */
+  }
+}
+
+/**
+ * Button text before icon spacing
+ * 1) Controls the spacing between the button text
+ *    and the icon that comes _before_ button text
+ */
+.cn-c-button__icon + .cn-c-button__text:not(.cn-u-is-vishidden) {
+  margin-left: size(1); /* 1 */
+
+  .cn-c-button--sm & {
+    margin-left: size(0.5);
+  }
+}
+
+/**
+ * Button after icon spacing
+ * 1) Controls the spacing between the button text
+ *    and the icon that comes _after_ button text
+ */
+.cn-c-button__text:not(.cn-u-is-vishidden) + .cn-c-button__icon {
+  margin-left: size(1); /* 1 */
+
+  /**
+   * Button icon after button text that's not vishidden within a link variant button
+   */
+  .cn-c-button--link & {
+    margin-left: size(0.5);
+  }
+
+  .cn-c-button--sm & {
+    margin-left: size(0.5);
+  }
+}
+
+/* The animation code */
+@keyframes rotateIcon {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

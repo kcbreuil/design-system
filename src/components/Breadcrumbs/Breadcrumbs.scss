@@ -1,0 +1,53 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #BREADCRUMBS
+\*------------------------------------*/
+
+/**
+ * 1) Breadcrumbs are a navigational component
+ * 2) The outer wrapper for the breadcrumbs is a
+ *    <nav> element
+ */
+.cn-c-breadcrumbs {
+  margin-bottom: size(2);
+  @include cn-theme-typography-body-sm;
+}
+
+/**
+ * Breadcrumbs list
+ */
+.cn-c-breadcrumbs__list {
+  @include reset;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/**
+ * Breadcrumbs list item
+ */
+.cn-c-breadcrumbs__item {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/**
+ * Breacrumbs link
+ */
+.cn-c-breadcrumbs__link {
+  @include textLink();
+}
+
+/**
+ * Breacrumbs Icon
+ * 1) Icon after each breadcrumb link
+ */
+.cn-c-breadcrumbs__icon.cn-c-breadcrumbs__icon {
+  height: 0.375rem;
+  width: 0.375rem;
+  fill: var(--cn-theme-color-content-default);
+  margin-left: size(1);
+  margin-right: size(1);
+}

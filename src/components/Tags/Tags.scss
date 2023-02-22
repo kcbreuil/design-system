@@ -1,0 +1,57 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TAGS
+\*------------------------------------*/
+
+/**
+ * 1) List of items used for sorting
+ */
+.cn-c-tags {
+  @include reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: size(1);
+  list-style: none;
+}
+
+/**
+ * Tag item
+ */
+.cn-c-tags__item {
+}
+
+/**
+ * Tags tag
+ * 1) Actual button that represents tags
+ */
+.cn-c-tags__tag {
+  display: flex;
+  align-items: center;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: var(--cn-theme-border-radius);
+  background: var(--cn-theme-color-background-subtle);
+  padding: size(0.5) size(1);
+  @include cn-theme-typography-label;
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus;
+  }
+}
+
+/**
+ * Tags icon
+ */
+.cn-c-tags__icon {
+  position: relative;
+  top: 0;
+  padding: 2px;
+  height: 14px;
+  width: 14px;
+  margin-left: size(1);
+  pointer-events: none;
+  transition: var(--cn-anim-fade-quick) var(--cn-anim-ease);
+}

@@ -1,0 +1,38 @@
+import React from 'react';
+import classnames from 'classnames';
+import { Main, LayoutContainer } from '../../../src';
+
+import { GlobalHeader } from '../../recipes/GlobalHeader/GlobalHeader';
+import { GlobalFooter } from '../../recipes/GlobalFooter/GlobalFooter';
+
+export interface Props {
+	/**
+	 * CSS class names that can be appended to the component.
+	 */
+	className?: string;
+}
+
+/**
+ * Primary UI component for user interaction
+ */
+export const {{pascalCase name}}: React.FC<Props> = ({
+	className,
+	...other
+}) => {
+	const componentClassName = classnames('c-{{dashCase name}}', className, {
+	});
+	return (
+		<div
+			className={componentClassName}
+			{...other}
+		>
+			<GlobalHeader />
+      		<Main>
+        		<LayoutContainer>
+					<div className="fpo">Page content</div>
+				</LayoutContainer>
+			</Main>
+			<GlobalFooter />
+		</div>
+	);
+};

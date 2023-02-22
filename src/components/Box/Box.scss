@@ -1,0 +1,23 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #BOX BUTTON
+\*------------------------------------*/
+
+/**
+ * 1) A box-style button
+ */
+.cn-c-box {
+  @include boxStyles();
+}
+
+.cn-c-box--flush {
+  padding: 0;
+}
+
+.cn-c-box--align-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

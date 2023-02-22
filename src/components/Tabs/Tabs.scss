@@ -1,0 +1,116 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TABS
+\*------------------------------------*/
+
+/**
+ * 1) List of of links where each link toggles open associated information
+ */
+.cn-c-tabs {
+}
+
+.cn-c-tabs--inverted {
+  color: var(--cn-theme-color-content-knockout);
+}
+
+/**
+ * Tabs header
+ * 1) Contains the tab list
+ * 2) Tab overflow behavior
+ */
+.cn-c-tabs__header {
+  width: 100%;
+  overflow: hidden;
+  overflow-x: auto;
+  position: relative;
+  background: linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)),
+    linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%) right,
+    linear-gradient(to right, rgba(0, 0, 0, 0.2) 0, transparent 70%),
+    linear-gradient(to left, rgba(0, 0, 0, 0.2) 0, transparent 70%) right; /* 2 */
+  background-repeat: no-repeat; /* 2 */
+  background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%; /* 2 */
+  background-attachment: local, local, scroll, scroll; /* 2 */
+
+  .cn-c-tabs--inverted & {
+    background: none;
+  }
+}
+
+/**
+ * Tabs list
+ * 1) Actual unordered list of tabs
+ * 2) Set to display flex to place tabs side by side
+ */
+.cn-c-tabs__list {
+  @include reset;
+  list-style: none;
+  display: flex; /* 2 */
+  @include cn-theme-typography-label;
+
+  .cn-c-footer & {
+    overflow: auto;
+  }
+}
+
+/**
+ * Tabs item
+ * 1) Flex shrink 0 keeps tabs from expanding to fill up the space of the container
+ */
+.cn-c-tabs__item {
+  flex-shrink: 0; /* 1 */
+  margin-top: size(2);
+
+  /**
+     * Tabs item within nested tabs inside tabs
+     * 1) Set to flex shrink 0 to keep tabs from expanding container
+     */
+  .cn-c-tabs .cn-c-tabs & {
+    flex: none;
+    flex-shrink: 0;
+    margin-top: size(2);
+  }
+}
+
+/**
+ * Tabs link
+ */
+.cn-c-tabs__link {
+  display: block;
+  padding: size(1.5);
+  text-decoration: none;
+  color: var(--cn-theme-color-content-default);
+  transition: color var(--cn-anim-fade-quick) var(--cn-anim-ease),
+    box-shadow var(--cn-anim-fade-quick) var(--cn-anim-ease),
+    background-color var(--cn-anim-fade-quick) var(--cn-anim-ease);
+
+  &:focus-visible {
+    @include focus;
+  }
+
+  /**
+     * Tabs link within active tabs item
+     */
+  .cn-c-tabs__item.cn-is-active & {
+    color: var(--cn-theme-color-primary-foreground);
+    box-shadow: inset 0 calc(var(--cn-border-width-lg) * -1) 0 0
+      var(--cn-theme-color-border-brand);
+
+    .cn-c-tabs--inverted & {
+      color: var(--cn-theme-color-primary-foreground-inverted);
+      box-shadow: inset 0 calc(var(--cn-border-width-lg) * -1) 0 0
+        var(--cn-theme-color-border-brand-inverted);
+    }
+  }
+
+  .cn-c-tabs--inverted & {
+    color: var(--cn-theme-color-content-link-default-inverted);
+  }
+}
+
+/**
+ * Tabs body
+ */
+.cn-c-tabs__body {
+  padding-top: size(2);
+}

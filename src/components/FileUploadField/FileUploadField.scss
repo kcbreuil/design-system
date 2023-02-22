@@ -1,0 +1,179 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FILE UPLOAD FIELD
+\*------------------------------------*/
+
+/**
+ * 1) Consists of a label, form control, and an optional note about the field.
+ */
+.cn-c-file-upload-field {
+  position: relative;
+}
+
+/**
+ * Text field body
+ */
+.cn-c-file-upload-field__body {
+  position: relative;
+  margin-bottom: size(0.5);
+}
+
+/**
+ * Hit area
+ * 1) the area where users can drag files onto or click
+ *    to bring up the file explorer
+ */
+.cn-c-file-upload-field__hit-area {
+  border: var(--cn-theme-border-width) dashed
+    var(--cn-theme-color-border-default);
+  padding: size(2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    border-color: var(--cn-theme-color-border-default-hover);
+  }
+
+  &:focus,
+  &:focus-within {
+    border-color: var(--cn-theme-color-border-default-hover);
+  }
+
+  &.cn-c-file-upload-field__hit-area--drag-over {
+    border-color: var(--cn-theme-color-border-default-hover);
+  }
+
+  /**
+   * Hit area within error state
+   */
+  .cn-is-error & {
+    border-color: var(--cn-theme-color-border-utility-error);
+  }
+
+  /**
+   * Hit area within disabled field
+   */
+  .cn-is-disabled & {
+    border-color: var(--cn-theme-color-border-disabled);
+    background: var(--cn-theme-color-disabled-background);
+    color: var(--cn-theme-color-content-disabled);
+    cursor: not-allowed;
+
+    &.cn-c-file-upload-field__hit-area--drag-over {
+      border-color: var(--cn-theme-color-border-disabled);
+    }
+  }
+}
+
+/**
+ * Label 
+ */
+.cn-c-file-upload-field__label {
+  .cn-is-disabled & {
+    color: var(--cn-theme-color-content-disabled);
+  }
+}
+
+/**
+ * Label after
+ * 1) Slot after the label that can be used to place components like a tooltip
+ */
+.cn-c-file-upload-field__label-after {
+  display: inherit;
+  margin-left: size(1);
+}
+
+/**
+ * Text field input
+ * 1) The actual form control
+ */
+.cn-c-file-upload-field__input {
+  position: absolute;
+  z-index: var(--cn-z-index-200);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  opacity: 0;
+  cursor: pointer;
+
+  .cn-is-disabled & {
+    cursor: not-allowed;
+  }
+}
+
+/**
+ * file-upload-field note
+ */
+.cn-c-file-upload-field__note {
+  /**
+     * file-upload-field note within error state
+     * 1) Set to display flex to place icon next to the fieldnote
+     */
+  .cn-is-error & {
+    display: inline-flex;
+  }
+}
+
+/**
+ * file-upload-field button
+ */
+.cn-c-file-upload-field__btn {
+  position: absolute;
+  top: 11px;
+  right: size(2);
+}
+
+/**
+ * file-upload-field icon
+ * 1) Icon that can be placed at the end of the text input
+ */
+.cn-c-file-upload-field__icon {
+  position: absolute;
+  top: size(1.5);
+  right: size(2);
+}
+
+.cn-c-file-upload-field__filelist {
+  margin-top: size(4);
+}
+
+.cn-c-file-upload-field__filelist-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: size(1);
+  max-width: var(--l-max-width);
+
+  .cn-c-file-upload-field__filelist-item-data {
+    margin-right: size(1);
+  }
+
+  .cn-c-loading-indicator__icon {
+    width: size(2);
+    height: size(2);
+  }
+}
+
+.cn-c-file-upload-field__filelist-item-name {
+  max-width: size(50);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  @media all and (max-width: $cn-bp-md) {
+    max-width: size(30);
+  }
+  @media all and (max-width: $cn-bp-sm) {
+    max-width: size(25);
+  }
+}
+
+.cn-c-file-upload-field__filelist-item-timestamp {
+  @media all and (max-width: $cn-bp-md) {
+    display: none;
+  }
+}

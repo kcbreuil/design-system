@@ -1,0 +1,49 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #SkeletonBar
+\*------------------------------------*/
+
+/**
+ * 1) Skeleton bar used to indicate a loading state
+ *    Used within table cells and other loading components
+ */
+.cn-c-skeleton-bar {
+  position: relative;
+  padding: size(2);
+  background: linear-gradient(
+    to right,
+    #eee 0%,
+    #ddd 25%,
+    #eee 50%,
+    #ddd 75%,
+    #eee 100%
+  );
+  background-size: 400% 100%;
+  animation: pulse 5s linear infinite;
+}
+
+.cn-c-skeleton-bar--sm {
+  padding: size(1);
+}
+
+.cn-c-skeleton-bar--lg {
+  padding: size(4) size(2);
+}
+
+.cn-c-skeleton-bar--xl {
+  padding: size(12) size(2);
+}
+
+/**
+ * Continuous rotation animation
+ * 1) Used for loading spinner animation
+ */
+@keyframes pulse {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: -200% 0%;
+  }
+}

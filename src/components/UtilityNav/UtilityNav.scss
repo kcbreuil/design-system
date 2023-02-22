@@ -1,0 +1,63 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #UTILITY NAVIGATION
+\*------------------------------------*/
+
+/**
+ * Define themable properties
+ */
+// $cn-utility-nav-link-border-radius: $cn-theme-border-radius !default;
+// $cn-utility-nav-link-text-color: $cn-theme-color-inverted !default;
+// $cn-utility-nav-link-hover-text-color: $cn-theme-color-neutral-md !default;
+// $cn-utility-nav-active-link-text-color: $cn-theme-color-inverted !default;
+// $cn-utility-nav-active-link-background: $cn-color-neutral-80 !default;
+
+/**
+ * Utility navigation existing in the header and maybe the footer
+ * 1) The outer <nav> wrapper of the utility navigation
+ * 2) Normally margin-top should not be used to space elements, but
+ *    the utility navigation is
+ */
+
+.cn-c-utility-nav {
+  @media all and (min-width: $cn-bp-md) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/**
+ * Utility nav list
+ * 1) The actual list of nav items
+ */
+.cn-c-utility-nav__list {
+  @include reset;
+  list-style: none;
+  z-index: var(--cn-z-index-200);
+
+  @media all and (min-width: $cn-bp-md) {
+    display: flex;
+    gap: size(4);
+  }
+}
+
+/**
+ * Utility nav item
+ * 1) Individual list item
+ */
+.cn-c-utility-nav__item {
+  position: relative;
+}
+
+/**
+ * Utility nav link
+ */
+.cn-c-utility-nav__link {
+  @include textLink();
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+}

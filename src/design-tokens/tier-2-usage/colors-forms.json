@@ -1,0 +1,38 @@
+{
+  "cn": {
+    "theme": {
+      "color": {
+        "form": {
+          "border": {
+            "@": {
+              "value": "{cn.color.neutral.50}"
+            },
+            "focus": {
+              "value": "{cn.color.neutral.60}"
+            },
+            "hover": {
+              "value": "{cn.color.neutral.60}"
+            },
+            "active": {
+              "value": "{cn.color.neutral.black}"
+            }
+          },
+          "background": {
+            "@": {
+              "value": "{cn.color.neutral.white}"
+            },
+            "focus": {
+              "value": "{cn.color.neutral.white}"
+            },
+            "hover": {
+              "value": "{cn.color.neutral.11}"
+            },
+            "active": {
+              "value": "{cn.color.neutral.11}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

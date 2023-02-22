@@ -1,0 +1,122 @@
+{
+  "cn": {
+    "theme": {
+      "color": {
+        "button": {
+          "background": {
+            "@": {
+              "value": "{cn.theme.color.background.default.@}"
+            },
+            "hover": {
+              "value": "{cn.theme.color.background.default.hover}"
+            },
+            "active": {
+              "value": "{cn.theme.color.background.default.hover}"
+            }
+          },
+          "border": {
+            "@": {
+              "value": "{cn.theme.color.border.brand.@}"
+            },
+            "hover": {
+              "value": "{cn.theme.color.border.brand.hover}"
+            },
+            "active": {
+              "value": "{cn.theme.color.border.brand.hover}"
+            }
+          },
+          "content": {
+            "@": {
+              "value": "{cn.theme.color.content.brand.@}"
+            },
+            "hover": {
+              "value": "{cn.theme.color.content.brand.hover}"
+            },
+            "active": {
+              "value": "{cn.theme.color.content.brand.hover}"
+            }
+          },
+          "primary": {
+            "background": {
+              "@": {
+                "value": "{cn.theme.color.background.brand.@}"
+              },
+              "hover": {
+                "value": "{cn.theme.color.background.brand.hover}"
+              },
+              "active": {
+                "value": "{cn.theme.color.background.brand.hover}"
+              }
+            },
+            "border": {
+              "@": {
+                "value": "{cn.theme.color.border.brand.@}"
+              },
+              "hover": {
+                "value": "{cn.theme.color.border.brand.hover}"
+              },
+              "active": {
+                "value": "{cn.theme.color.border.brand.hover}"
+              }
+            },
+            "content": {
+              "@": {
+                "value": "{cn.theme.color.content.knockout.@}"
+              },
+              "hover": {
+                "value": "{cn.theme.color.content.knockout.@}"
+              },
+              "active": {
+                "value": "{cn.theme.color.content.knockout.@}"
+              },
+              "disabled": {
+                "value": "{cn.theme.color.content.disabled.@}"
+              }
+            }
+          },
+          "bare": {
+            "background": {
+              "@": {
+                "value": "transparent"
+              },
+              "hover": {
+                "value": "transparent"
+              },
+              "active": {
+                "value": "transparent"
+              },
+              "disabled": {
+                "value": "transparent"
+              }
+            },
+            "border": {
+              "@": {
+                "value": "none"
+              },
+              "hover": {
+                "value": "none"
+              },
+              "active": {
+                "value": "none"
+              },
+              "disabled": {
+                "value": "none"
+              }
+            },
+            "content": {
+              "@": {
+                "value": "{cn.theme.color.background.brand.@}"
+              },
+              "hover": {
+                "value": "{cn.theme.color.background.brand.hover}"
+              },
+              "focus": {
+                "value": "{cn.theme.color.background.brand.hover}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,220 @@
+//------------------------------------//
+//   #RESET
+//------------------------------------//
+
+// Zeroes out margin and padding
+@mixin reset() {
+  margin: 0;
+  padding: 0;
+}
+
+//------------------------------------//
+//   #TEXT LINK STYLES
+//------------------------------------//
+
+// Text Link Styles
+@mixin textLink() {
+  @include cn-theme-typography-body;
+  color: var(--cn-theme-color-content-link-default);
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--cn-theme-color-content-link-default-hover);
+  }
+
+  &:focus-visible {
+    @include focus;
+  }
+}
+
+@mixin TextLinkInverted() {
+  @include cn-theme-typography-body;
+  color: var(--cn-theme-color-content-link-default-inverted);
+  text-decoration: underline;
+
+  &:hover {
+    color: var(--cn-theme-color-content-link-default-inverted-hover);
+  }
+
+  &:focus-visible {
+    @include focusInverted;
+  }
+}
+
+//------------------------------------//
+//   #FOCUS
+//------------------------------------//
+
+/**
+ * Visible focus outline for elements on a light background
+ */
+@mixin focus() {
+  outline: 2px solid var(--cn-theme-color-focus-ring);
+}
+
+/**
+ * Visible focus outline for elements on a dark background
+ */
+@mixin focusInverted() {
+  outline: 2px solid var(--cn-theme-color-focus-ring-inverted);
+}
+
+/**
+ * Invisible focus outline for elements that need a more visible
+ * focus state for high-contrast mode
+ */
+@mixin focusTransparent() {
+  outline: 2px solid transparent;
+}
+
+//------------------------------------//
+//   #FORMS
+//------------------------------------//
+
+// Text input styles
+@mixin inputStyles() {
+  font-family: inherit;
+  -webkit-appearance: none;
+  @include cn-theme-typography-body;
+  width: 100%;
+  border-width: var(--cn-theme-form-input-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-form-border);
+  border-radius: var(--cn-theme-form-input-border-radius);
+  outline: none;
+  padding: size(1);
+  margin: 0;
+  color: var(--cn-theme-color-content-default);
+  background-color: var(--cn-theme-color-background-default);
+  transition: box-shadow var(--cn-anim-fade-quick) var(--cn-anim-ease),
+    border-color var(--cn-anim-fade-quick) var(--cn-anim-ease);
+
+  &:hover {
+    border-color: var(--cn-theme-color-form-border-hover);
+  }
+
+  &:focus-visible {
+    @include focus();
+    border-color: var(--cn-theme-color-form-border-focus);
+  }
+
+  /**
+   * Input error state
+   */
+  .cn-is-error & {
+    border-color: var(--cn-theme-color-border-utility-error);
+  }
+
+  /**
+   * Disabled state
+   */
+  .cn-is-disabled & {
+    background-color: var(--cn-theme-color-disabled-background);
+    border-color: var(--cn-theme-color-border-disabled);
+    color: var(--cn-theme-color-content-disabled);
+    cursor: not-allowed;
+  }
+
+  &::-webkit-input-placeholder {
+    @include placeholderStyles;
+  }
+
+  &::-moz-placeholder {
+    @include placeholderStyles;
+  }
+
+  &:-ms-input-placeholder {
+    @include placeholderStyles;
+  }
+}
+
+// Text input styles
+@mixin inputStylesInverted() {
+  border-color: var(--cn-theme-color-border-subtle);
+  color: var(--cn-theme-color-content-knockout);
+  background-color: transparent;
+
+  &:hover,
+  &:focus {
+    border-color: var(--cn-theme-color-border-subtle-hover);
+  }
+
+  &:focus-visible {
+    border-color: var(--cn-theme-color-border-subtle-hover);
+  }
+
+  &::-webkit-input-placeholder {
+    @include placeholderStylesInverted;
+  }
+
+  &::-moz-placeholder {
+    @include placeholderStylesInverted;
+  }
+
+  &:-ms-input-placeholder {
+    @include placeholderStylesInverted;
+  }
+}
+
+// Form label styles
+@mixin labelStyles() {
+  @include cn-theme-typography-body;
+  display: inline-block;
+  color: var(--cn-theme-color-form-label-foreground);
+}
+
+// Form placeholder styles
+@mixin placeholderStyles() {
+  font-style: italic;
+  color: var(--cn-theme-color-content-default);
+}
+
+// Inverted Form placeholder styles
+@mixin placeholderStylesInverted() {
+  font-style: italic;
+  color: var(--cn-theme-color-content-knockout);
+}
+
+// Form Fieldset styles
+@mixin fieldsetStyles() {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+// Form legend reset styles
+@mixin legendReset() {
+  display: inline-block;
+  padding: 0;
+  border: none;
+}
+
+//------------------------------------//
+//   #VISIBILITY
+//------------------------------------//
+
+// Completely remove from the flow but leave available to screen readers.
+@mixin visuallyHide() {
+  position: absolute !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+}
+
+//------------------------------------//
+//   #BOX STLYES
+//------------------------------------//
+
+// 1) Box styles are for bordered components
+//    that have a boxy shape
+@mixin boxStyles() {
+  border-width: var(--cn-theme-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-border-subtle);
+  border-radius: var(--cn-theme-border-radius);
+  padding: size(2);
+}

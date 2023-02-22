@@ -1,0 +1,58 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #MEDIA BLOCK
+\*------------------------------------*/
+
+/**
+ * 1) A media block features a block of media(i.e. image) and text
+ * 2) Display flex is added to put contents within the media block side by side
+ */
+.cn-c-media-block {
+  display: flex; /* 2 */
+  gap: size(4);
+}
+
+.cn-c-media-block__link {
+  @include textLink;
+}
+
+/**
+ * Media Container
+ * 1) This is the container that holds the image (or media)
+ */
+.cn-c-media-block__media {
+  width: 100%;
+  max-width: 10rem;
+  margin-bottom: 0;
+}
+
+/**
+ * Media block image 
+ */
+.cn-c-media-block__img {
+  border-radius: var(--cn-theme-border-radius);
+}
+
+/**
+ * Media Block body
+ */
+.cn-c-media-block__body {
+  display: flex; /* 2 */
+  flex-direction: column; /* 2 */
+  flex: 1;
+
+  .cn-c-media-block--reversed & {
+    order: 1;
+  }
+}
+
+/**
+ * Media Block Headline
+ * 1) This is the headline of the media block
+ */
+.cn-c-media-block__title {
+  @include cn-theme-typography-headline;
+  margin-top: 0;
+  margin-bottom: size(1);
+}

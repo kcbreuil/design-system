@@ -1,0 +1,13 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TEXTAREA
+\*------------------------------------*/
+
+/**
+ * Inherits base textarea styles 
+ */
+.cn-c-textarea {
+  @include inputStyles;
+  resize: none;
+}

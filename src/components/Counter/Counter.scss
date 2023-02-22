@@ -1,0 +1,62 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #COUNTER
+\*------------------------------------*/
+
+/**
+ * 1) A counter is a form control that consists of a 
+ *    numeric input and + - buttons to increment the 
+ *    value on either side of the input 
+ * 2) Cap the width of the input
+ */
+
+/**
+  * Counter body
+  * 1) Container of the buttons and input
+  * 2) Set a max width so content doesn't span the entire width 
+  */
+.cn-c-counter__body {
+  display: flex;
+  position: relative;
+  max-width: 10rem;
+  border-width: var(--cn-theme-form-input-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-border-default);
+  border-radius: var(--cn-theme-form-input-border-radius);
+
+  .cn-is-error & {
+    border-color: var(--cn-theme-color-border-utility-error);
+  }
+}
+
+/**
+ * Counter input
+ * 1) Flex 1 added for IE to work with buttons
+ * 2) Min width: 0 added to fix flexbox bug with inputs
+ */
+.cn-c-text-input.cn-c-counter__input {
+  position: relative;
+  flex: 1; /* 1 */
+  z-index: var(--cn-z-index-100);
+  min-width: 0; /* 2 */
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  border-radius: 0;
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+
+/**
+ * Counter +/- button styles
+ * 1) Instance of bare button variant, and then rebuilds
+ *    styles to match text input styles
+ * 2) Margin left and margin right 0 added to remove margin in Safari from these 
+ */
+.cn-c-counter__btn {
+  padding-top: size(1.5);
+  padding-right: size(1.5);
+  padding-bottom: size(1.5);
+  padding-left: size(1.5);
+}

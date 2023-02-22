@@ -1,0 +1,202 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #ACCORDION
+\*------------------------------------*/
+
+/**
+ * 1) A list of buttons that contain additional content that toggle open/close when link is selected
+ */
+.cn-c-accordion {
+  @include reset;
+  border-bottom-style: solid;
+  border-bottom-width: var(--cn-theme-border-width);
+  border-bottom-color: var(--cn-theme-color-border-subtle);
+}
+.cn-c-accordion--inverted {
+  color: var(--cn-theme-color-inverted-text);
+  border-bottom-color: var(--cn-theme-color-border-default);
+}
+
+/**
+ * Individual accordion item
+ */
+.cn-c-accordion-panel {
+  border-top-style: solid;
+  border-top-width: var(--cn-theme-border-width);
+  border-top-color: var(--cn-theme-color-border-subtle);
+
+  /**
+     * Active accordion item
+     * 1) Padding bottom added to space the content away from the next item
+     */
+  &.cn-is-active {
+    padding-bottom: size(4);
+  }
+
+  .cn-c-accordion--inverted & {
+    border-top-color: var(--cn-theme-color-border-default);
+    border-bottom-color: var(--cn-theme-color-border-default);
+  }
+}
+
+/**
+ * Accordion Button
+ * 1) The accordion trigger marked up as a <button>
+ */
+.cn-c-accordion-panel__button {
+  all: inherit;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  padding-top: size(2);
+  padding-left: 0;
+  padding-bottom: size(2);
+  padding-right: 0;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus;
+  }
+
+  .cn-c-accordion--condensed & {
+    padding-top: size(1);
+    padding-bottom: size(1);
+  }
+
+  .cn-c-accordion-panel--disabled & {
+    pointer-events: none;
+  }
+}
+
+/**
+ * Accordion Title
+ * 1) The wrapper for the text
+ */
+.cn-c-accordion-panel__title {
+  flex: 1;
+  margin-right: size(2);
+}
+
+/**
+ * Accordion title text
+ * 1) Main title text of the accordion panel trigger
+ */
+.cn-c-accordion-panel__title-text {
+  @include reset;
+  @include cn-theme-typography-headline;
+
+  /**
+   * Accordion title text within inverted accordion
+   */
+  .cn-c-accordion--inverted & {
+    color: var(--cn-theme-color-content-knockout);
+  }
+
+  .cn-c-accordion--condensed & {
+    @include cn-theme-typography-title-sm;
+  }
+}
+
+/**
+ * Accordion body
+ * 1) Set max height to 0 and overflow to hidden to get smoother transition when activated
+ */
+.cn-c-accordion-panel__body {
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+  margin-left: 0;
+  padding-top: 0;
+  opacity: 0;
+  transition: height var(--cn-anim-move-quick) var(--cn-anim-ease),
+    visibility var(--cn-anim-move-quick) var(--cn-anim-ease),
+    overflow var(--cn-anim-move-quick) steps(1, end),
+    opacity var(--cn-anim-move-quick) var(--cn-anim-ease);
+
+  /**
+   * Accordion body within active accordion panel
+   */
+  .cn-c-accordion-panel.cn-is-active & {
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+  }
+
+  /**
+   * Accordion body within active accordion panel
+   */
+  .cn-c-accordion--inverted & {
+    color: var(--cn-theme-color-content-knockout);
+  }
+}
+
+/**
+ * Accordion panel left
+ * 1) Section that contains the title and other text of the accordion
+ */
+.cn-c-accordion-panel__left {
+  flex: 1;
+
+  @media all and (min-width: $cn-bp-md) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/**
+ * Accordion panel title after
+ * 1) Container of element that comes after the title (i.e. alert)
+ */
+.cn-c-accordion-panel__title-after {
+  margin-top: size(1);
+
+  @media all and (min-width: $cn-bp-md) {
+    margin-top: 0;
+    margin-left: auto;
+    margin-right: size(4);
+  }
+}
+
+.cn-c-accordion-panel__meta {
+  @include cn-theme-typography-body-sm;
+  margin-right: size(2);
+
+  .cn-c-accordion--condensed & {
+    @include cn-theme-typography-body-sm;
+  }
+
+  .cn-c-accordion-panel--disabled & {
+    margin-right: size(4);
+  }
+}
+
+/**
+ * Accordion Icon
+ * 1) The icon that indicates the accordion
+ */
+.cn-c-accordion-panel__icon.cn-c-icon {
+  margin-left: auto;
+  height: size(4);
+  width: size(4);
+  fill: var(--cn-theme-color-primary-foreground);
+  transition: transform var(--cn-anim-fade-quick) var(--cn-anim-ease);
+
+  /**
+     * Accordion icon within active accordion panel
+     */
+  .cn-c-accordion-panel.cn-is-active & {
+    transform: rotate(-180deg);
+  }
+
+  /**
+     * Accordion panel icon within inverted accordion
+     * 1) Change the icon fill color lighter
+     */
+  .cn-c-accordion--inverted & {
+    fill: var(--cn-theme-color-primary-foreground-inverted); /* 1 */
+  }
+}

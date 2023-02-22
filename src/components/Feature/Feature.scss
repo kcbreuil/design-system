@@ -1,0 +1,78 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FEATURE
+\*------------------------------------*/
+
+/**
+ * 1) A Feature is a prominent marketing block that contains
+ *    Side by side information and an image
+ */
+.cn-c-feature {
+  display: flex; /* 2 */
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--cn-theme-color-background-brand);
+  color: var(--cn-theme-color-content-knockout);
+  border-radius: var(--cn-theme-border-radius);
+
+  @media all and (min-width: $cn-bp-md) {
+    flex-direction: row;
+  }
+}
+
+/**
+ * Feature body
+ * 1) Container within feature that usually contains an excerpt of text
+ * 2) Take up the remaining space on medr screens
+ */
+.cn-c-feature__body {
+  margin-bottom: size(4);
+  padding: size(4);
+
+  @media all and (min-width: $cn-bp-md) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 0;
+  }
+}
+
+/**
+ * Feature title
+ * 1) Feature headline
+ */
+.cn-c-feature__title {
+  @include reset;
+  @include cn-theme-typography-headline-lg;
+}
+
+/**
+ * Feature description
+ */
+.cn-c-feature__description {
+  margin-bottom: size(3);
+
+  @media all and (min-width: $cn-bp-md) {
+    margin-top: auto;
+  }
+}
+
+/**
+ * Feature media container
+ */
+.cn-c-feature__media {
+  width: 100%;
+
+  @media all and (min-width: $cn-bp-md) {
+    width: 45%;
+  }
+}
+
+/**
+ * Feature image
+ */
+.cn-c-feature__img {
+  display: block;
+  width: 100%;
+}

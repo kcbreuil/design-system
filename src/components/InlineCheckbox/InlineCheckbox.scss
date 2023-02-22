@@ -1,0 +1,44 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #INLINE CHECKBOX
+\*------------------------------------*/
+
+/**
+ * 1) Form control containing a checkbox. Outer element is a <label>
+ * 2) For a field of multiple checkboxes, use inline checkbox field variation
+ */
+.cn-c-inline-checkbox {
+  @include cn-theme-typography-body;
+  color: var(--cn-theme-color-form-label-foreground);
+  display: flex;
+}
+
+/**
+ * Inline checkbox input
+ * 1) Actual checkbox control
+ */
+.cn-c-inline-checkbox__control {
+  display: block;
+  margin-right: size(1);
+  flex: none;
+}
+
+/**
+ * Inline checkbox text
+ */
+.cn-c-inline-checkbox__text {
+  position: relative;
+  top: -1px;
+}
+
+/**
+ * Inline checkbox label after
+ * 1) Slot for tooltip after inline checkbox text
+ */
+.cn-c-inline-checkbox__label-after {
+  display: inline;
+  position: relative;
+  top: 3px;
+  margin-left: size(1);
+}

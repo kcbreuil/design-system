@@ -1,0 +1,50 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TEXT LIST
+\*------------------------------------*/
+
+/**
+ * 1) Basic list of lines of text that can contain optional inline items afterwards
+ */
+.cn-c-text-list {
+  @include reset;
+  list-style: none;
+}
+
+.cn-c-text-list--ol {
+  padding-left: size(2.25);
+  list-style-type: decimal;
+
+  .cn-c-text-list__item {
+    padding-left: size(1);
+  }
+}
+
+.cn-c-text-list--sm {
+  @include cn-theme-typography-body-sm;
+}
+
+.cn-c-text-list--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: size(2);
+}
+
+.cn-c-text-list__item {
+  .cn-c-text-list--inline & {
+    display: flex;
+  }
+
+  .cn-c-text-list--inverted & {
+    color: var(--cn-theme-color-content-knockout);
+  }
+
+  .cn-c-text-list--tiny.cn-c-text-list--inline & {
+    &:before {
+      top: size(1);
+      height: size(0.5);
+      width: size(0.5);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FOOTER
+\*------------------------------------*/
+
+/**
+ * 1) 
+ */
+.cn-c-footer {
+  background-color: var(--cn-theme-color-background-subtle);
+  padding: size(4) 0;
+}

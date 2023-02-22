@@ -1,0 +1,28 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #HEADER
+\*------------------------------------*/
+
+/**
+ * 1) 
+ */
+.cn-c-header {
+  background-color: var(--cn-theme-color-background-default);
+  padding-top: size(2);
+  padding-bottom: size(2);
+  position: relative;
+}
+
+.cn-c-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: size(2);
+}
+
+.cn-c-header__menu-button {
+  @media all and (min-width: $cn-bp-md) {
+    display: none;
+  }
+}

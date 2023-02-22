@@ -1,0 +1,114 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #CHECKBOX FIELD
+\*------------------------------------*/
+
+/**
+ * 1) Consists of a label, form control, and an optional note about the field.
+ */
+.cn-c-checkbox-field {
+  @include fieldsetStyles;
+  position: relative;
+}
+
+/**
+ * Inverted Checkbox Field
+ */
+.cn-c-checkbox-field--inverted {
+  color: var(--cn-theme-color-content-knockout);
+}
+
+/**
+ * Checkbox field body
+ * 1) Contains the list of checkbox options
+ */
+.cn-c-checkbox-field__body {
+  position: relative;
+  margin-bottom: size(0.5);
+}
+
+/**
+ * Checkbox field list
+ */
+.cn-c-checkbox-field__list {
+  @include reset;
+  list-style: none;
+  display: grid;
+  gap: size(2);
+
+  /**
+   * Checkbox field list inside inline variant
+   * 1) place items beside each other
+   */
+  .cn-c-checkbox-field--inline & {
+    display: flex; /* 1 */
+    gap: size(4);
+  }
+
+  /**
+   * Checkbox field list inside inline-wrap variant
+   * 1) place items beside each other
+   */
+  .cn-c-checkbox-field--inline-wrap & {
+    display: flex; /* 1 */
+    flex-wrap: wrap;
+  }
+}
+
+/**
+ * Checkbox field list item
+ * 1) Place control and label beside each other
+ * 2) Spacing between items
+ */
+.cn-c-checkbox-field__item {
+  display: flex; /* 1 */
+  gap: size(1);
+}
+
+/**
+ * Checkbox field item label 
+ * 1) Aligns label to checkbox control
+ */
+.cn-c-checkbox-field__item-label {
+  @include cn-theme-typography-body;
+  color: var(--cn-theme-color-form-label-foreground);
+  position: relative; /* 1 */
+  top: 0; /* 1 */
+
+  /**
+   * Checkbox field item label within disabled checkbox field
+   */
+  .cn-is-disabled & {
+    color: var(--cn-theme-color-content-disabled);
+    cursor: not-allowed;
+  }
+
+  /**
+   * Inverted checkbox field
+   */
+  .cn-c-checkbox-field__item--inverted & {
+    color: var(--cn-theme-color-content-knockout);
+  }
+}
+
+/**
+ * Checkbox field control
+ * 1) The actual checkbox form control
+ * 2) Align control to label
+ */
+.cn-c-checkbox-field__item-control {
+  position: relative;
+}
+
+/**
+ * Checkbox field item after
+ * 1) Slot to place tooltip, icon, or other helpter text
+ * 2) adds margin left to visually separate from label
+ */
+.cn-c-checkbox-field__item-after {
+  position: relative;
+  top: 2px;
+  display: inline;
+  margin-left: size(1); /* 2 */
+}

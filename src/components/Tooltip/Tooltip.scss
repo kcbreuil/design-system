@@ -1,0 +1,72 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TOOLTIP
+\*------------------------------------*/
+
+/**
+ * 1) An icon that appears 
+ */
+.cn-c-tooltip {
+  display: inline-block;
+  position: relative;
+  overflow: visible;
+}
+
+.cn-c-tooltip__trigger {
+  display: inline-block;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus;
+  }
+}
+
+.cn-c-tooltip__content {
+  display: none;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  margin-left: -96px;
+  width: 12rem;
+  padding: size(1);
+  background: var(--cn-theme-color-background-default);
+  color: var(--cn-theme-color-content-default);
+  border-width: var(--cn-theme-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-border-subtle);
+  border-radius: var(--cn-theme-border-radius);
+  box-shadow: var(--cn-theme-box-shadow);
+
+  &:focus-visible {
+    @include focus();
+  }
+
+  .cn-c-tooltip.cn-is-active & {
+    display: flex;
+    justify-content: center;
+    z-index: var(--cn-z-index-100);
+  }
+
+  .cn-c-tooltip--right & {
+    bottom: auto;
+    top: -50%;
+    left: 130%;
+    margin-left: 0;
+  }
+
+  .cn-c-tooltip--below & {
+    bottom: inherit;
+  }
+
+  .cn-c-tooltip--left & {
+    bottom: auto;
+    left: auto;
+    top: -50%;
+    right: calc(130% + 5px);
+  }
+}
+
+.cn-c-tooltip__icon {
+  fill: var(--cn-theme-color-primary-foreground);
+}

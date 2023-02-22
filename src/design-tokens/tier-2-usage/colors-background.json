@@ -1,0 +1,70 @@
+{
+  "cn": {
+    "theme": {
+      "color": {
+        "background": {
+          "default": {
+            "@": {
+              "value": "{cn.color.neutral.white}"
+            },
+            "hover": {
+              "value": "{cn.color.neutral.11}"
+            },
+            "disabled": {
+              "value": "{cn.color.neutral.11}"
+            }
+          },
+          "subtle": {
+            "@": {
+              "value": "{cn.color.neutral.11}"
+            },
+            "hover": {
+              "value": "{cn.color.neutral.50}"
+            }
+          },
+          "strong": {
+            "@": {
+              "value": "{cn.color.neutral.83}"
+            },
+            "hover": {
+              "value": "{cn.color.neutral.black}"
+            }
+          },
+          "brand": {
+            "@": {
+              "value": "{cn.color.brand.blue.500}"
+            },
+            "hover": {
+              "value": "{cn.color.brand.blue.500}"
+            },
+            "disabled": {
+              "value": "{cn.color.neutral.60}"
+            }
+          },
+          "utility": {
+            "success": {
+              "value": "{cn.color.other.green.500}"
+            },
+            "information": {
+              "value": "{cn.color.other.blue.500}"
+            },
+            "warning": {
+              "value": "{cn.color.other.yellow.700}"
+            },
+            "error": {
+              "value": "{cn.color.other.red.500}"
+            }
+          },
+          "disabled": {
+            "value": "{cn.color.neutral.11}"
+          },
+          "transparent": {
+            "dim": {
+              "value": "{cn.color.dim.90}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

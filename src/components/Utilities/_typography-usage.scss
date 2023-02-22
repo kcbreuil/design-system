@@ -1,0 +1,185 @@
+// @import '../../design-tokens/component.scss';
+
+// /*------------------------------------*\
+//     #TYPOGRAPHY USAGE UTILITY CLASSES
+// \*------------------------------------*/
+
+// //
+// // Creates utility classes to apply typography usage mixins to elements
+// //
+
+// //
+// // Body text
+// //
+// .cn-u-theme-typography-body-text {
+//   @include cn-theme-typography-body-text(!important);
+// }
+
+// //
+// // Body text sm
+// // 1) Used for small body copy such as footnotes and fine print
+// //
+// .cn-u-theme-typography-body-text-sm {
+//   @include cn-theme-typography-body-sm(!important);
+// }
+
+// //
+// // Body text sm bold
+// //
+// .cn-u-theme-typography-body-text-sm-bold {
+//   @include cn-theme-typography-body-sm(!important);
+// }
+
+// //
+// // Body text xs
+// //
+// .cn-u-theme-typography-body-text-xs {
+//   @include cn-theme-typography-footnote(!important);
+// }
+
+// //
+// // Body text xs bold
+// //
+// .cn-u-theme-typography-body-text-xs-bold {
+//   @include cn-theme-typography-footnote-bold(!important);
+// }
+
+// //
+// // Body text lg
+// //
+// .cn-u-theme-typography-body-text-lg {
+//   @include cn-theme-typography-body-lg(!important);
+// }
+
+// //
+// // Body text lg
+// //
+// .cn-u-theme-typography-body-text-lg-bold {
+//   @include cn-theme-typography-body-lg-bold(!important);
+// }
+
+// //
+// // Heading 1
+// // 1) inherits from heading 1 preset by default
+// //
+// .cn-u-theme-typography-heading-1 {
+//   @include cn-theme-typography-headline-lg(!important);
+// }
+
+// //
+// // Heading 2
+// // 1) inherits from heading 2 preset by default
+// //
+// .cn-u-theme-typography-heading-2 {
+//   @include cn-theme-typography-headline-lg(!important);
+// }
+
+// //
+// // Heading 3
+// // 1) inherits from heading 3 preset by default
+// //
+// .cn-u-theme-typography-heading-3 {
+//   @include cn-theme-typography-heading-3(!important);
+// }
+
+// //
+// // Heading 4
+// // 1) inherits from heading 4 preset by default
+// //
+// .cn-u-theme-typography-heading-4 {
+//   @include cn-theme-typography-title-sm(!important);
+// }
+
+// //
+// // Heading 5
+// // 1) inherits from heading 5 preset by default
+// //
+// .cn-u-theme-typography-heading-5 {
+//   @include cn-theme-typography-heading-5(!important);
+// }
+
+// //
+// // Heading 6
+// // 1) inherits from heading 6 preset by default
+// //
+// .cn-u-theme-typography-heading-6 {
+//   @include cn-theme-typography-heading-6(!important);
+// }
+
+// //
+// // Kicker
+// // 1) A stylized typography treatment; inherits from preset-4 by default
+// //
+// .cn-u-theme-typography-kicker {
+//   @include cn-theme-typography-kicker(!important);
+// }
+
+// //
+// // Data heading
+// //
+// .cn-u-theme-typography-data-heading {
+//   @include cn-theme-typography-data-heading(!important);
+// }
+
+// //
+// // Data heading sm
+// //
+// .cn-u-theme-typography-data-heading-sm {
+//   @include cn-theme-typography-data-heading-sm(!important);
+// }
+
+// //
+// // Data text
+// //
+// .cn-u-theme-typography-data-text {
+//   @include cn-theme-typography-data-text(!important);
+// }
+
+// //
+// // Data text sm
+// //
+// .cn-u-theme-typography-data-text-sm {
+//   @include cn-theme-typography-data-text-sm(!important);
+// }
+
+// //
+// // Form label
+// //
+// .cn-u-theme-typography-form-label {
+//   @include cn-theme-typography-form-label(!important);
+// }
+
+// //
+// // Form input
+// //
+// .cn-u-theme-typography-form-input {
+//   @include cn-theme-typography-form-input(!important);
+// }
+
+// //
+// // Button
+// //
+// .cn-u-theme-typography-button {
+//   @include cn-theme-typography-button(!important);
+// }
+
+// //
+// // Small Button
+// //
+// .cn-u-theme-typography-button-sm {
+//   @include cn-theme-typography-button-sm(!important);
+// }
+
+// //
+// // Large Button
+// //
+// .cn-u-theme-typography-button-lg {
+//   @include cn-theme-typography-button-lg(!important);
+// }
+
+// //
+// // Tag
+// //
+// .cn-u-theme-typography-tag {
+//   @include cn-theme-typography-label(!important);
+// }

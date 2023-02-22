@@ -1,0 +1,41 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FOOTER NAV
+\*------------------------------------*/
+
+/**
+ * 1) Navigation within the footer that contains auxiliary links
+ */
+.cn-c-footer-nav {
+  padding: size(1) 0;
+  width: 100%;
+}
+
+/**
+ * Footer nav listItems
+ * 1) Actual list of the footer nav
+ */
+.cn-c-footer-nav__list {
+  @include reset;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: size(-2);
+  margin-right: size(-2);
+}
+
+/**
+ * Footer nav items
+ * 1) Nav item within the footer nav list
+ */
+.cn-c-footer-nav__item {
+  margin: size(1) size(2);
+}
+
+/**
+ * Footer nav link
+ */
+.cn-c-footer-nav__link {
+  @include textLink;
+}

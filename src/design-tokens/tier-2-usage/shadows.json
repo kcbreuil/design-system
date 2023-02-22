@@ -1,0 +1,9 @@
+{
+  "cn": {
+    "theme": {
+      "box-shadow": {
+        "value": "{cn.box-shadow.md}"
+      }
+    }
+  }
+}

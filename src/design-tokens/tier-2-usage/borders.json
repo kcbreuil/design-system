@@ -1,0 +1,14 @@
+{
+  "cn": {
+    "theme": {
+      "border": {
+        "radius": {
+          "value": "{cn.border.radius.md}"
+        },
+        "width": {
+          "value": "{cn.border.width.sm}"
+        }
+      }
+    }
+  }
+}

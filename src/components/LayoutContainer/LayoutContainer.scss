@@ -1,0 +1,33 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #LAYOUT CONTAINER
+\*------------------------------------*/
+
+/**
+ * Layout Container
+ * 1) Caps the width of the content to the maximum width
+ *    and centers the container
+ * 2) The layout container can be combined with other
+ *    component-specific classes (i.e. cn-c-header__inner)
+ */
+.cn-l-container {
+  max-width: calc(var(--cn-l-max-width) + #{size(6)}); /* 3 */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: size(3);
+  padding-right: size(3);
+}
+
+/**
+ * Layout container centered
+ * 1) Used for pages that don't contain the header or the footer
+ */
+.cn-l-container--center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  height: 100vh;
+}

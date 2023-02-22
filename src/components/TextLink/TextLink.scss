@@ -1,0 +1,21 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #TEXT LINK
+\*------------------------------------*/
+
+/**
+ * 1) <a> tag styled like a text link
+ */
+.cn-c-text-link {
+  @include textLink;
+  cursor: pointer;
+}
+
+/**
+ * Inverted text link
+ * 1) Text color is lighter for use on dark backgrounds
+ */
+.cn-c-text-link--inverted {
+  @include TextLinkInverted();
+}

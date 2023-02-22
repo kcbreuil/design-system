@@ -1,0 +1,90 @@
+/*------------------------------------*\
+    #TYPOGRAPHY USAGE
+\*------------------------------------*/
+
+//
+// Typography applications are Tier 2 values that map
+// typography presets to high-level UI applications.
+//
+
+//
+// Display text
+//
+@mixin cn-theme-typography-display-xl($important: null) {
+  @include cn-typography-preset-100-bold($important);
+}
+
+@mixin cn-theme-typography-display-lg($important: null) {
+  @include cn-typography-preset-101-bold($important);
+}
+
+@mixin cn-theme-typography-display($important: null) {
+  @include cn-typography-preset-102-bold($important);
+}
+
+@mixin cn-theme-typography-display-sm($important: null) {
+  @include cn-typography-preset-107-bold($important);
+}
+
+//
+// Headline text
+//
+@mixin cn-theme-typography-headline-lg($important: null) {
+  @include cn-typography-preset-103-bold($important);
+}
+
+@mixin cn-theme-typography-headline($important: null) {
+  @include cn-typography-preset-104-bold($important);
+}
+
+//
+// Title text
+//
+@mixin cn-theme-typography-title($important: null) {
+  @include cn-typography-preset-105-bold($important);
+}
+
+@mixin cn-theme-typography-title-sm($important: null) {
+  @include cn-typography-preset-106-bold($important);
+}
+
+//
+// Label text
+//
+@mixin cn-theme-typography-label-lg($important: null) {
+  @include cn-typography-preset-007-bold($important);
+}
+
+@mixin cn-theme-typography-label($important: null) {
+  @include cn-typography-preset-008-bold($important);
+}
+
+@mixin cn-theme-typography-label-sm($important: null) {
+  @include cn-typography-preset-009-bold($important);
+}
+
+//
+// Body text
+//
+@mixin cn-theme-typography-body($important: null) {
+  @include cn-typography-preset-007($important);
+}
+
+@mixin cn-theme-typography-body-sm($important: null) {
+  @include cn-typography-preset-008($important);
+}
+
+@mixin cn-theme-typography-body-lg($important: null) {
+  @include cn-typography-preset-006($important);
+}
+
+//
+// Footnote text
+//
+@mixin cn-theme-typography-footnote($important: null) {
+  @include cn-typography-preset-009($important);
+}
+
+@mixin cn-theme-typography-footnote-bold($important: null) {
+  @include cn-typography-preset-009-bold($important);
+}

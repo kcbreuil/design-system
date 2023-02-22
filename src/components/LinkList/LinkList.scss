@@ -1,0 +1,98 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #LINK LIST
+\*------------------------------------*/
+
+/**
+ * 1) List of links
+ */
+.cn-c-link-list {
+  @include reset;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: size(2);
+}
+
+/**
+ * Horizontal link list 
+ */
+.cn-c-link-list--horizontal {
+  flex-direction: row;
+}
+
+/**
+ * Responsive link list 
+ */
+.cn-c-link-list--responsive {
+  @media all and (min-width: $cn-bp-md) {
+    flex-direction: row;
+  }
+}
+
+/**
+ * Link list item
+ */
+.cn-c-link-list__item {
+}
+
+/**
+ * Link list link
+ */
+.cn-c-link-list__link {
+  display: flex;
+  @include textLink;
+
+  &:focus-visible {
+    @include focus;
+  }
+
+  /**
+   * within small link list
+   */
+  .cn-c-link-list--sm & {
+    @include cn-theme-typography-body-sm;
+  }
+
+  /**
+     * link within an inverted link list
+     */
+  .cn-c-link-list--inverted & {
+    color: var(--cn-theme-color-content-knockout);
+    text-decoration: none;
+
+    &:focus-visible {
+      @include focusInverted;
+    }
+  }
+
+  .cn-c-link-list--lined & {
+    padding-top: size(1.5);
+    padding-bottom: size(1.5);
+    border-bottom-width: var(--cn-theme-border-width);
+    border-bottom-style: solid;
+    border-bottom-color: var(--cn-theme-color-border-subtle);
+  }
+
+  .cn-c-link-list--lined .cn-c-link-list__item:last-child & {
+    border-bottom: none;
+  }
+}
+
+.cn-c-link-list__icon {
+  position: relative;
+  top: 5px;
+  height: 14px;
+  width: 14px;
+  fill: currentColor;
+  transition: fill var(--cn-anim-fade-quick) var(--cn-anim-ease);
+}
+
+.cn-c-link-list__text + .cn-c-link-list__icon {
+  margin-left: size(1);
+}
+
+.cn-c-link-list__icon + .cn-c-link-list__text {
+  margin-left: size(1);
+}

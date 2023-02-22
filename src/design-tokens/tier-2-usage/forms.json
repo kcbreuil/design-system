@@ -1,0 +1,45 @@
+{
+  "cn": {
+    "theme": {
+      "form": {
+        "input": {
+          "border": {
+            "width": {
+              "value": "{cn.theme.border.width}"
+            },
+            "radius": {
+              "value": "{cn.theme.border.radius}"
+            }
+          }
+        }
+      },
+      "color": {
+        "form": {
+          "label": {
+            "foreground": {
+              "@": {
+                "value": "{cn.theme.color.content.default.@}"
+              },
+              "inverted": {
+                "value": "{cn.theme.color.content.knockout.@}"
+              }
+            }
+          },
+          "input": {
+            "border": {
+              "@": {
+                "value": "{cn.theme.color.border.default.@}"
+              },
+              "hover": {
+                "value": "{cn.theme.color.border.default.hover}"
+              },
+              "error": {
+                "value": "{cn.theme.color.border.utility.error.@}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

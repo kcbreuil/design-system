@@ -1,0 +1,136 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    # ALERT
+\*------------------------------------*/
+
+/**
+ * 1) Message of information, success, caution, or warning to the user
+ */
+.cn-c-alert {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-top: size(2);
+  padding-right: size(2);
+  padding-bottom: size(2);
+  padding-left: size(2);
+  margin-bottom: size(2);
+  border-style: solid;
+  border-width: var(--cn-theme-border-width);
+  border-color: var(--cn-theme-color-border-subtle);
+  border-left-width: var(--cn-border-width-xl);
+  border-left-color: var(--cn-theme-color-border-utility-information);
+  border-radius: var(--cn-theme-border-radius);
+  background-color: var(--cn-theme-color-background-default);
+}
+
+/**
+ * Alert success
+ */
+.cn-c-alert--success {
+  border-left-color: var(--cn-theme-color-border-utility-success);
+}
+
+/**
+ * Alert warning
+ */
+.cn-c-alert--warning {
+  border-left-color: var(--cn-theme-color-border-utility-warning);
+}
+
+/**
+ * Alert error
+ */
+.cn-c-alert--error {
+  border-left-color: var(--cn-theme-color-border-utility-error);
+}
+
+/**
+ * Alert error
+ */
+.cn-c-alert--info {
+  border-left-color: var(--cn-theme-color-border-utility-information);
+}
+
+/**
+ * Alert icon
+ */
+.cn-c-alert__icon {
+  position: relative;
+  top: 6px;
+  margin-right: size(2);
+  fill: var(--cn-theme-color-content-utility-information);
+  width: size(3);
+  height: size(3);
+
+  /**
+   * Alert icon within success alert
+   */
+  .cn-c-alert--success & {
+    fill: var(--cn-theme-color-content-utility-success);
+  }
+
+  /**
+   * Alert icon within warning alert
+   */
+  .cn-c-alert--warning & {
+    fill: var(--cn-theme-color-content-utility-warning);
+  }
+
+  /**
+   * Alert icon error
+   */
+  .cn-c-alert--error & {
+    fill: var(--cn-theme-color-content-utility-error);
+  }
+
+  /**
+   * Informational icon alert
+  */
+  .cn-c-alert--info & {
+    fill: var(--cn-theme-color-content-utility-information);
+  }
+}
+
+/**
+ * Alert body
+ * 1) Allows the body to take up the remaining space that the icon doesn't occupy
+ */
+.cn-c-alert__body {
+  flex: 1;
+}
+
+/**
+ * Alert title
+ */
+.cn-c-alert__title {
+  @include cn-theme-typography-title-sm;
+  margin-bottom: size(1);
+  flex: 1 0 auto;
+
+  @media all and (min-width: $cn-bp-md) {
+    margin-right: size(6);
+  }
+}
+
+/**
+ * Alert description
+ */
+.cn-c-alert__description {
+  @include cn-theme-typography-body();
+}
+
+/**
+ * Alert close button
+ * 1) Button used to dismiss dismissable alerts
+ */
+.cn-c-alert__close-btn {
+  position: relative;
+  top: size(0.5);
+  margin-left: size(3);
+
+  @media all and (min-width: $cn-bp-md) {
+    margin-left: size(6);
+  }
+}

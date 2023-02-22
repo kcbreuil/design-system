@@ -1,0 +1,16 @@
+{
+  "cn": {
+    "theme": {
+      "color": {
+        "focus-ring": {
+          "@": {
+            "value": "{cn.color.brand.blue.500}"
+          },
+          "inverted": {
+            "value": "{cn.color.neutral.white}"
+          }
+        }
+      }
+    }
+  }
+}

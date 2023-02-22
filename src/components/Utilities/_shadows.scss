@@ -1,0 +1,21 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #SHADOW CLASSES
+\*------------------------------------*/
+
+/**
+ * Box shadow small
+ * 1) Forces box shadow to box-shadow-sm variable
+ */
+.cn-u-box-shadow-sm {
+  box-shadow: var(--cn-box-shadow-sm) !important;
+}
+
+/**
+ * Box shadow medium
+ * 1) Forces box shadow to box-shadow-md variable
+ */
+.cn-u-box-shadow-md {
+  box-shadow: var(--cn-box-shadow-md) !important;
+}

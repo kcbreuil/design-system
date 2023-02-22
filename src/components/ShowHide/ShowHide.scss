@@ -1,0 +1,50 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #SHOW HIDE
+\*------------------------------------*/
+
+/**
+ * 1) Button that toggles open and closes a panel
+ */
+
+.cn-c-show-hide__panel {
+  display: none;
+
+  /**
+     * 1) Button that toggles open and closes a panel
+     */
+  .cn-c-show-hide.cn-is-active & {
+    margin-top: size(1);
+    display: block;
+  }
+}
+
+/**
+   * Button icon within show hide component
+   * 1) Add transition for icon flip when activated
+   */
+.cn-c-show-hide__btn .cn-c-button__icon {
+  position: relative;
+  top: 4px;
+  height: size(1);
+  width: size(1);
+  transition: transform var(--cn-anim-fade-quick) var(--cn-anim-ease); /* 1 */
+
+  /**
+   * Button icon within active show hide component
+   * 1) Rotate icon 180 deg when show hide component is open
+   */
+  .cn-c-show-hide.cn-is-active & {
+    transform: rotate(90deg); /* 1 */
+  }
+
+  /**
+   * Button icon within small show hide component
+   */
+  .cn-c-show-hide--sm & {
+    top: 2px;
+    height: size(1);
+    width: size(1);
+  }
+}

@@ -1,0 +1,387 @@
+import React, { ReactNode, useState, useEffect } from 'react';
+import classnames from 'classnames';
+import { nanoid } from 'nanoid';
+import { Label } from '../Label/Label';
+import { Button } from '../Button/Button';
+import { TextInput } from '../TextInput/TextInput';
+import { Icon } from '../Icon/Icon';
+import { FieldNote } from '../FieldNote/FieldNote';
+import { TextList } from '../TextList/TextList';
+import { TextListItem } from '../TextListItem/TextListItem';
+import { LoadingIndicator } from '../LoadingIndicator/LoadingIndicator';
+
+export interface IFile {
+  id: string;
+  fileObject: {
+    name: string;
+    size: number;
+    lastModified: number;
+    type: string;
+  };
+}
+
+export interface Props {
+  /**
+   * String that describes a type of file that may be selected by the user
+   * https://developer.mozilla.org/en-US/docs/Web/*HTML/Element/input/file#Unique_file_type_specifiers
+   */
+  acceptedFileTypes?: string;
+  /**
+   * Aria-describedby id string
+   */
+  ariaDescribedBy?: string;
+  /**
+   * CSS class names that can be appended to the component.
+   */
+  className?: string;
+  /**
+   * Disables the field and prevents editing the contents
+   */
+  disabled?: boolean;
+  /**
+   * Drag and drop text
+   */
+  dragAndDropText?: string;
+  /**
+   * FieldNote
+   * Used as helper text or error message
+   */
+  fieldNote?: string;
+  /**
+   * FieldNote
+   * Used as helper text or error message
+   */
+  files?: IFile[];
+  /**
+   * Toggles the visibility of the label. If hidden, the label text will still be accessible to assistive technologies
+   */
+  hideLabel?: boolean;
+  /**
+   * Name of SVG icon (i.e. caret-down, minus, warning)
+   */
+  iconName?: string;
+  /**
+   * HTML id for the component
+   */
+  id?: string;
+  /**
+   * Gives a hint as to the type of data needed for text input
+   */
+  inputMode?:
+    | 'search'
+    | 'text'
+    | 'email'
+    | 'url'
+    | 'tel'
+    | 'none'
+    | 'numeric'
+    | 'decimal';
+  /**
+   * Error prop that can be passed into the field
+   */
+  isError?: boolean;
+  /**
+   * HTML label text
+   */
+  label?: string;
+  /**
+   * Slot for node to appear directly after field label. Typically used to include a Toolip
+   */
+  labelAfter?: ReactNode;
+  /**
+   * Maximum number of files to allow
+   */
+  maxFiles?: number;
+  /**
+   * Maximum file size in bytes
+   */
+  maxFileSize?: number;
+  /**
+   * Max file size error text
+   */
+  maxFileSizeErrorText?: string;
+  /**
+   * Multiple is a boolean to allow multiple files to be uploaded
+   */
+  multiple?: boolean;
+  /**
+   * HTML name attribute for the input
+   */
+  name?: string;
+  /**
+   * Function that runs on change of the input
+   */
+  onChange?: Function;
+  /**
+   * String for the optional label. By default it is '(optional)'
+   */
+  optionalLabel?: string;
+  /**
+   * Placeholder attribute for input. Note: placeholder should be used sparingly
+   */
+  placeholder?: string;
+  /**
+   * Toggles the form control's interactivity. When `readOnly` is set to `true`, the form control is not interactive
+   */
+  readOnly?: boolean;
+  /**
+   * String for remove/x button text (for screen readers only) to remove file
+   */
+  removeFileButtonText?: string;
+  /**
+   * Indicates that field is required for form to be successfully submitted
+   */
+  required?: boolean;
+  /**
+   * String for the required label to add additional information if needed.
+   */
+  requiredLabel?: string;
+  /**
+   * String to denote the statusLabel of the upload
+   */
+  statusLabel?: 'uploading' | 'success' | 'error';
+  /**
+   * Value passed down from higher levels for initial state
+   */
+  value?: string;
+}
+
+/**
+ * Primary UI component for user interaction
+ */
+export const FileUploadField = ({
+  acceptedFileTypes,
+  ariaDescribedBy,
+  className,
+  disabled,
+  dragAndDropText = 'Drag and drop files here or click to choose files',
+  id,
+  files = [],
+  label = 'Attach file',
+  name,
+  placeholder,
+  readOnly,
+  iconName,
+  onChange,
+  hideLabel,
+  inputMode,
+  multiple,
+  required,
+  labelAfter,
+  fieldNote = 'Attach up to 3 files (2MB max per file). Accepted file types: .doc, .docx, .jpeg, .png, .xlsx, .xls, .pdf, .txt, and .csv.',
+  isError,
+  optionalLabel,
+  requiredLabel,
+  maxFiles,
+  maxFileSize,
+  maxFileSizeErrorText = 'File size should not exceed 2 MB. Please choose another file.',
+  removeFileButtonText = 'Remove file',
+  statusLabel,
+  ...other
+}: Props) => {
+  const [filesState, setFilesState] = React.useState(files);
+  const [isErrorState, setIsErrorState] = React.useState(isError);
+  const [isDragging, setIsDragging] = React.useState(false);
+  const [fieldNoteState, setFieldNoteState] = React.useState(fieldNote);
+
+  const [idVar, setId] = React.useState('');
+  const [ariaDescribedByVar, setAriaDescribedBy] = React.useState('');
+
+  React.useEffect(() => {
+    setId(id || nanoid());
+    if (fieldNote) {
+      setAriaDescribedBy(ariaDescribedBy || nanoid());
+    }
+  }, [ariaDescribedBy, fieldNote, id]);
+
+  function formatBytes(bytes: number, decimals: number) {
+    if (bytes === 0) return '0 Bytes';
+
+    const k = 1024;
+    const dm = decimals <= 0 ? 0 : decimals || 2;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+  }
+
+  function onDragOver() {
+    if (!isDragging) {
+      setIsDragging(true);
+    }
+  }
+
+  function onDragEnd() {
+    if (isDragging) {
+      setIsDragging(false);
+    }
+  }
+
+  // function onFileRemove(id: string) {
+  //   const files = filesState;
+  //   const filesToUpdate = files.filter((file) => file.id !== id);
+  //   if (isErrorState === true) {
+  //     setIsErrorState(false);
+  //   }
+  //   setFilesState(filesToUpdate);
+  //   if (onChange) {
+  //     onChange();
+  //   }
+  // }
+
+  function onFileInputChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const fileObjects = e.target.files;
+    if (!fileObjects) return;
+    /*
+     * 1. Copy existing files from state to a new variable
+     * 2. Append new files to this new array
+     * 3. If there is a maxFiles limit and if the more files have been selected than the max,
+     *    remove those over the limit from the array.
+     * 4. Set new state with existing and newly selected files
+     */
+
+    /* 1 */
+    let files = { ...filesState };
+
+    /* 2 */
+    Array.from(fileObjects).forEach(file => {
+      if (maxFileSize && file.size >= maxFileSize) {
+        setFieldNoteState(maxFileSizeErrorText);
+        setIsErrorState(true);
+      } else {
+        files.push({
+          fileObject: { ...file, size: file.size },
+          id: nanoid(),
+        });
+        setIsErrorState(isError);
+      }
+    });
+
+    /* 3 */
+    if (maxFiles && files.length >= maxFiles) {
+      files = files.splice(0, maxFiles);
+    }
+
+    /* 4 */
+    setFilesState(files);
+
+    if (onChange) {
+      onChange();
+    }
+  }
+
+  function renderFileListIconOrRemoveButton() {
+    switch (statusLabel) {
+      case 'success':
+        return <Icon name="chevron-down" />;
+      case 'uploading':
+        return (
+          <LoadingIndicator className="sparky-c-file-upload-field__loading-indicator" />
+        );
+
+      default:
+        return (
+          <></>
+          // <Button
+          //   hideText
+          //   iconName="x"
+          //   iconPosition="before"
+          //   text={removeFileButtonText}
+          //   variant="bare"
+          //   onClick={() => {
+          //     onFileRemove(file.id);
+          //   }}
+          // />
+        );
+    }
+  }
+
+  const isDisabled =
+    disabled || (filesState && maxFiles && filesState.length >= maxFiles);
+
+  const componentClassName = classnames('cn-c-file-upload-field', className, {
+    'cn-is-error': isErrorState,
+    'cn-is-disabled': isDisabled,
+  });
+
+  let hitAreaClassName = classnames('cn-c-file-upload-field__hit-area', {
+    'cn-c-file-upload-field__hit-area--drag-over': isDragging,
+  });
+  return (
+    <div className={componentClassName}>
+      <Label
+        className="cn-c-file-upload-field__label"
+        htmlFor={idVar}
+        text={label}
+        hideLabel={hideLabel}
+        labelAfter={labelAfter}
+        required={required}
+        optionalLabel={optionalLabel}
+        requiredLabel={requiredLabel}
+      />
+
+      <div className="cn-c-file-upload-field__body">
+        <div
+          className={hitAreaClassName}
+          onDragOver={() => onDragOver()}
+          onDragEnd={() => onDragEnd()}
+          onDragLeave={() => onDragEnd()}
+          onDrop={() => onDragEnd()}
+        >
+          <TextInput
+            className="cn-c-file-upload-field__input"
+            type="file"
+            id={idVar}
+            name={name}
+            value=""
+            placeholder={placeholder}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              onFileInputChange(e)
+            }
+            inputMode={inputMode}
+            disabled={Boolean(isDisabled)}
+            readOnly={readOnly}
+            required={required}
+            ariaDescribedBy={ariaDescribedByVar}
+            aria-invalid={!!isError}
+            multiple={multiple}
+            accept={acceptedFileTypes}
+            {...other}
+          />
+          <div className="cn-c-file-upload-field__instructions">
+            {dragAndDropText}
+          </div>
+        </div>
+      </div>
+
+      {fieldNote && (
+        <FieldNote
+          className="cn-c-file-upload-field__note"
+          id={ariaDescribedByVar}
+        >
+          {fieldNoteState}
+        </FieldNote>
+      )}
+
+      {filesState && (
+        <TextList className="cn-c-file-upload-field__filelist">
+          {filesState.map(file => {
+            return (
+              <TextListItem
+                className="cn-c-file-upload-field__filelist-item"
+                key={`cn-c-file-upload-field__filelist-item-key-${file.id}`}
+              >
+                <span className="cn-c-file-upload-field__filelist-item-data cn-c-file-upload-field__filelist-item-name">
+                  {file.fileObject.name}
+                </span>
+                <span className="cn-c-file-upload-field__filelist-item-data cn-c-file-upload-field__filelist-item-size">
+                  {formatBytes(file.fileObject.size, 1)}
+                </span>
+                {renderFileListIconOrRemoveButton()}
+              </TextListItem>
+            );
+          })}
+        </TextList>
+      )}
+    </div>
+  );
+};

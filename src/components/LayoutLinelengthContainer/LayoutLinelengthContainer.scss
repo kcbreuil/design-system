@@ -1,0 +1,13 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #LINELENGTH CONTAINER
+\*------------------------------------*/
+
+/**
+ * Linelength Container
+ * 1) Caps the length of an excerpt of text to be easily readable
+ */
+.cn-l-linelength-container {
+  max-width: var(--cn-l-linelength-width); /* 1 */
+}

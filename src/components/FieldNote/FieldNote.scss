@@ -1,0 +1,43 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #FIELD NOTE
+\*------------------------------------*/
+
+/**
+ * Field note
+ */
+.cn-c-field-note {
+  display: inline-block;
+  @include cn-theme-typography-footnote;
+  margin-top: size(0.5);
+  color: var(--cn-theme-color-content-default);
+
+  /**
+     * Field note inside a field that has an error 
+     */
+  .cn-is-error & {
+    color: var(--cn-theme-color-content-utility-error);
+  }
+}
+
+/**
+  * Fieldnote icon
+  * 1) Change color to error utility
+  */
+.cn-c-field-note__icon {
+  .cn-is-error & {
+    display: inline-block;
+    margin-right: size(1);
+    fill: currentColor; /* 1 */
+    position: relative;
+    top: 3px;
+  }
+}
+
+/**
+ * Fieldnote inverted
+ */
+.cn-c-field-note--inverted {
+  color: var(--cn-theme-color-content-knockout);
+}

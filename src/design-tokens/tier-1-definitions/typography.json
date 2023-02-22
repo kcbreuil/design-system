@@ -1,0 +1,108 @@
+{
+  "cn": {
+    "font-family": {
+      "primary": {
+        "value": "sans-serif"
+      },
+      "secondary": {
+        "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      }
+    },
+    "font-size": {
+      "12": {
+        "value": "0.75rem"
+      },
+      "14": {
+        "value": "0.875rem"
+      },
+      "16": {
+        "value": "1rem"
+      },
+      "18": {
+        "value": "1.125rem"
+      },
+      "20": {
+        "value": "1.25rem"
+      },
+      "24": {
+        "value": "1.5rem"
+      },
+      "32": {
+        "value": "2rem"
+      },
+      "40": {
+        "value": "2.5rem"
+      },
+      "48": {
+        "value": "3rem"
+      },
+      "64": {
+        "value": "4rem"
+      },
+      "80": {
+        "value": "5rem"
+      },
+      "128": {
+        "value": "8rem"
+      }
+    },
+    "font-weight": {
+      "light": {
+        "value": "300"
+      },
+      "regular": {
+        "value": "400"
+      },
+      "semibold": {
+        "value": "600"
+      },
+      "bold": {
+        "value": "700"
+      }
+    },
+    "line-height": {
+      "16": {
+        "value": "16px"
+      },
+      "20": {
+        "value": "20px"
+      },
+      "22": {
+        "value": "22px"
+      },
+      "28": {
+        "value": "28px"
+      },
+      "32": {
+        "value": "32px"
+      },
+      "34": {
+        "value": "34px"
+      },
+      "40": {
+        "value": "40px"
+      },
+      "48": {
+        "value": "48px"
+      },
+      "56": {
+        "value": "56px"
+      },
+      "62": {
+        "value": "62px"
+      },
+      "72": {
+        "value": "72px"
+      },
+      "80": {
+        "value": "80px"
+      },
+      "96": {
+        "value": "96px"
+      },
+      "112": {
+        "value": "112px"
+      }
+    }
+  }
+}

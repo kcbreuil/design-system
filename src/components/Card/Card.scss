@@ -1,0 +1,59 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #CARD
+\*------------------------------------*/
+
+/**
+ * 1) A card is a block that typically contains a title, image,
+ *    text, and/or calls to action
+ */
+.cn-c-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: size(2);
+  box-shadow: var(--cn-theme-box-shadow);
+  border-radius: var(--cn-theme-border-radius);
+  border-width: var(--cn-theme-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-border-subtle);
+  background-color: var(--cn-theme-color-background-default);
+}
+
+/**
+ * Centered card
+ * 1) Card where the content is centered
+ */
+.cn-c-card--center {
+  text-align: center;
+}
+
+/**
+ * Card Inverted
+ * 1) Used on dark backgrounds to lighten the text color and remove a box shadow
+ */
+.cn-c-card--inverted {
+  color: var(--cn-theme-color-content-knockout);
+  background: transparent;
+  border-color: var(--cn-theme-color-border-default);
+  box-shadow: none;
+}
+
+/**
+ * Card body
+ */
+.cn-c-card__body {
+  flex: auto;
+}
+
+/**
+ * Card footer
+ * 1) Using margin-top since card__footer is
+ *    optional and may not always exist. Putting
+ *    margin-bottom on card__body would result in
+ *    a gap if card__footer does not exist
+ */
+.cn-c-card__footer {
+  margin-top: size(2); /* 1 */
+}

@@ -1,0 +1,113 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    # DRAWER
+\*------------------------------------*/
+
+/**
+ * 1) Box that overlays the application's content, prompting a user to perform an action
+ * 2) This transform rule stops the background overlay (present when modal is open)
+ *    from flickering when a button is hovered within the modal
+ */
+.cn-c-drawer {
+  display: flex;
+  justify-content: flex-end;
+  visibility: hidden;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: var(--cn-z-index-bottom);
+  opacity: 0;
+  overflow: auto;
+  background-color: transparent;
+
+  /**
+  * Active modal
+  */
+  &.cn-is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: var(--cn-z-index-400);
+  }
+
+  .cn-c-drawer--show-backdrop & {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  &:focus-visible {
+    @include focus();
+  }
+}
+
+/**
+ * Modal window
+ * 1) Actual box with content within
+ */
+.cn-c-drawer__window {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: right;
+  height: 100vh;
+  width: 28rem;
+  max-width: 100%;
+  transform: translateX(28rem);
+  background: var(--cn-theme-color-background-default);
+  border-left-width: var(--cn-theme-border-width);
+  border-left-style: solid;
+  border-left-color: var(--cn-theme-color-border-subtle);
+  box-shadow: var(--cn-theme-box-shadow);
+  transition: transform var(--cn-anim-move-quick) var(--cn-anim-ease);
+
+  /**
+  * Modal window inside active modal
+  * 1) Transform added for animation
+  */
+  .cn-c-drawer.cn-is-active & {
+    transform: translateX(0); /* 1 */
+  }
+
+  &:focus-visible {
+    @include focus();
+  }
+}
+
+/**
+* Modal close button
+*/
+.cn-c-drawer__close-button {
+  margin-left: auto;
+
+  @media all and (min-width: $cn-bp-sm) {
+    display: block;
+    position: absolute;
+    top: size(2);
+    right: size(2);
+  }
+}
+
+/**
+ * Modal header
+ */
+.cn-c-drawer__header {
+  display: flex;
+  padding: size(2) size(3);
+}
+
+/**
+ * Modal body
+ */
+.cn-c-drawer__body {
+  padding: size(3);
+  flex: 1;
+}
+
+/**
+ * Modal footer
+ */
+.cn-c-drawer__footer {
+  padding: 0 size(3) size(3);
+}

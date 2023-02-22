@@ -1,0 +1,15 @@
+//------------------------------------//
+//   #BREAKPOINTS
+//------------------------------------//
+
+// 1) Breakpoints need to be defined as SCSS
+//    variables since presently CSS custom
+//    properties can't be used within media
+//    query declarations
+
+$cn-bp-sm: 23.4375rem; // 375px
+$cn-bp-sm-2: 35rem; // 560px
+$cn-bp-md: 48rem; // 768px
+$cn-bp-lg: 60rem; // 960px
+$cn-bp-xl: 75rem; // 1200px
+$cn-bp-xxl: 87.5rem; // 1600px

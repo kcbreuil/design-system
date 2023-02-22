@@ -1,0 +1,34 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #LAYOUT
+\*------------------------------------*/
+
+/**
+ * 1) Layout wrapper that houses layout section components to create a layouts like
+ * sidebar layouts that are 1 row across and not a grid
+ * 2) Left sidebar is the default
+ */
+.cn-c-layout {
+  display: grid;
+  gap: size(4);
+  grid-template-columns: minmax(0, 1fr);
+
+  @media all and (min-width: $cn-bp-lg) {
+    grid-template-columns: minmax(18.75rem, min-content) minmax(0, 1fr); /* 2 */ /* 2 */
+  }
+}
+
+/**
+ * Right sidebar layout
+ * 1) Layout that is stacked on small screens and turns into a main column
+ *    sidebar on larger screens
+ * 2) The main column stretches the full width minus the sidebar width and gap.
+ *    The sidebar column has a minimum width value (enough to accommodate ad units
+ *    and other sidebar content) but stretches to fit the content placed inside it.
+ */
+.cn-c-layout--right-sidebar {
+  @media all and (min-width: $cn-bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(18.75rem, min-content); /* 2 */
+  }
+}

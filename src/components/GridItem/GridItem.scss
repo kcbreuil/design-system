@@ -1,0 +1,98 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+    #GRID ITEM
+\*------------------------------------*/
+/**
+ * 1) Direct child of cn-l-grid
+ */
+.cn-l-grid__item {
+  .cn-l-grid & {
+    padding: size(1.5);
+    width: 100%;
+
+    @supports (display: grid) {
+      padding: 0;
+    }
+  }
+
+  /**
+     * Grid item that span 2 columns
+     */
+  &.cn-l-grid__item.cn-l-grid__item--span-2 {
+    width: 100%;
+
+    @supports (display: grid) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .cn-l-grid--1-3up & {
+    margin: 0 size(-1.5);
+
+    @media all and (min-width: $cn-bp-lg) {
+      width: 33.33%;
+    }
+
+    @supports (display: grid) {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  .cn-l-grid--2up & {
+    @media all and (min-width: $cn-bp-md) {
+      width: 50%;
+    }
+
+    @supports (display: grid) {
+      width: 100%;
+    }
+  }
+
+  .cn-l-grid--3up & {
+    @media all and (min-width: $cn-bp-md) {
+      width: 50%;
+    }
+
+    @media all and (min-width: $cn-bp-lg) {
+      width: 33.33%;
+    }
+
+    @supports (display: grid) {
+      width: 100%;
+    }
+  }
+
+  .cn-l-grid--3up-alt & {
+    @media all and (min-width: $cn-bp-md) {
+      width: 50%;
+    }
+
+    @media all and (min-width: $cn-bp-lg) {
+      width: 33.33%;
+    }
+
+    @supports (display: grid) {
+      width: 100%;
+    }
+  }
+
+  .cn-l-grid--4up & {
+    @media all and (min-width: $cn-bp-md) {
+      width: 50%;
+    }
+
+    @media all and (min-width: $cn-bp-lg) {
+      width: 33.33%;
+    }
+
+    @media all and (min-width: $cn-bp-xl) {
+      width: 25%;
+    }
+
+    @supports (display: grid) {
+      width: 100%;
+    }
+  }
+}

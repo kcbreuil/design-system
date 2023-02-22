@@ -1,0 +1,156 @@
+{
+  "name": "design-system-name",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The React-powered design system library for [Company Name] web applications",
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "npm run build:tokens && npm run storybook",
+    "build": "npm run dist",
+    "build:tokens": "style-dictionary build",
+    "build:icons": "make-dir dist/icons && svg-sprite-generate -d src/icons/ -o dist/icons/spritemap.svg",
+    "build:js": "babel src/design-tokens/components --out-dir dist --copy-files",
+    "build:copy-scss": "copyfiles -f src/design-tokens/tier-3-components/abstracts/*.scss dist/scss",
+    "build:css": "sass src/design-tokens/head.scss dist/css/head.css --style=compressed --embed-sources",
+    "dist": "npm run dist.clear && npm run build:css && npm run copy-to-dist && npm run build:copy-scss && tsc",
+    "dist.clear": "del-cli dist",
+    "dist.build": "run-p build:icons build:js",
+    "dist.clean": "del-cli dist/**/*.stories.tsx dist/css/scss dist/**/*.scss dist/components/**/*.scss dist/design-tokens dist/**/*.css.map dist/*.*",
+    "copy-to-dist": "copyfiles -u 1 src/fonts/* src/static/* src/icons/**/* dist",
+    "test": "react-scripts test --watchAll=false",
+    "test:watch": "react-scripts test",
+    "eject": "react-scripts eject",
+    "storybook": "start-storybook -p 9009 -s public",
+    "build-storybook": "build-storybook -s public",
+    "plop": "plop component",
+    "plop:page": "plop page",
+    "plop:recipe": "plop recipe",
+    "prettier": "prettier --write .",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.11.4",
+    "@testing-library/react": "^11.1.0",
+    "@testing-library/user-event": "^12.1.10",
+    "@types/jest": "^26.0.15",
+    "@types/node": "^12.0.0",
+    "@types/react": "^17.0.0",
+    "@types/react-dom": "^17.0.0",
+    "classnames": "^2.2.6",
+    "downshift": "^3.2.10",
+    "nanoid": "^3.1.30",
+    "react": "^17.0.2",
+    "react-children-by-type": "^1.1.0",
+    "react-dom": "^17.0.2",
+    "react-focus-lock": "^2.5.2",
+    "react-portal": "^4.2.1",
+    "react-scripts": "4.0.3",
+    "svg4everybody": "^2.1.9",
+    "typescript": "^4.1.2",
+    "web-vitals": "^1.0.1"
+  },
+  "entry": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "**/*.stories.*"
+        ],
+        "rules": {
+          "import/no-anonymous-default-export": "off"
+        }
+      }
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "lint-staged": {
+    "*": [
+      "prettier --write",
+      "git add"
+    ]
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.4.4",
+    "@babel/core": "^7.4.4",
+    "@babel/preset-env": "^7.4.4",
+    "@babel/preset-react": "^7.0.0",
+    "@storybook/addon-a11y": "^6.4.9",
+    "@storybook/addon-actions": "^6.4.9",
+    "@storybook/addon-essentials": "^6.4.9",
+    "@storybook/addon-interactions": "^6.5.13",
+    "@storybook/addon-links": "^6.4.9",
+    "@storybook/addon-storyshots": "^6.4.9",
+    "@storybook/addons": "^6.4.9",
+    "@storybook/jest": "^0.0.10",
+    "@storybook/react": "^6.4.9",
+    "@storybook/testing-library": "^0.0.13",
+    "@types/react-portal": "^4.0.3",
+    "@types/svg4everybody": "^2.1.2",
+    "autoprefixer": "^9.5.1",
+    "babel-jest": "^24.9.0",
+    "babel-loader": "^8.0.6",
+    "babel-plugin-transform-rename-import": "^2.3.0",
+    "copyfiles": "^2.4.1",
+    "cross-env": "^7.0.3",
+    "css-loader": "^5.2.6",
+    "del-cli": "^4.0.0",
+    "enzyme": "^3.10.0",
+    "enzyme-to-json": "^3.4.3",
+    "eslint": "^5.16.0",
+    "eslint-plugin-react": "^7.21.3",
+    "husky": "^7.0.1",
+    "jest": "^26.0.0",
+    "lint-staged": "^11.0.1",
+    "make-dir-cli": "^3.0.0",
+    "moment": "^2.24.0",
+    "npm-run-all": "^4.1.5",
+    "optimist": "^0.6.1",
+    "plop": "^2.7.4",
+    "prettier": "^1.17.1",
+    "pretty-quick": "^1.11.1",
+    "regenerator-runtime": "^0.13.3",
+    "sass": "^1.34.1",
+    "sass-loader": "^10.2.0",
+    "style-dictionary": "^3.1.1",
+    "style-loader": "^1.3.0",
+    "svg-sprite-generator": "0.0.7",
+    "svg-spritemap-webpack-plugin": "^3.5.1"
+  },
+  "husky": {},
+  "jest": {
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>jest/setup.js"
+    ],
+    "testEnvironment": "jsdom",
+    "snapshotSerializers": [
+      "enzyme-to-json/serializer"
+    ],
+    "moduleNameMapper": {
+      "svg4everybody": "<rootDir>/jest/mocks/function-mock.js",
+      "react-portal": "<rootDir>/jest/mocks/portal-mock.js",
+      "shortid": "<rootDir>/jest/mocks/shortid-mock.js",
+      ".*\\.(css|less|styl|scss|sass)$": "<rootDir>/jest/mocks/style-mock.js",
+      ".*\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/jest/mocks/file-mock.js"
+    }
+  }
+}

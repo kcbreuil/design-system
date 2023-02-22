@@ -1,0 +1,31 @@
+{
+  "cn": {
+    "border": {
+      "width": {
+        "sm": {
+          "value": "1px"
+        },
+        "md": {
+          "value": "2px"
+        },
+        "lg": {
+          "value": "4px"
+        },
+        "xl": {
+          "value": "8px"
+        }
+      },
+      "radius": {
+        "md": {
+          "value": "4px"
+        },
+        "lg": {
+          "value": "8px"
+        },
+        "xl": {
+          "value": "20px"
+        }
+      }
+    }
+  }
+}

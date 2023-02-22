@@ -1,0 +1,120 @@
+@import '../../design-tokens/component.scss';
+
+/*------------------------------------*\
+	#KEY VALUE TABLE
+\*------------------------------------*/
+
+/**
+ * 1) Data table that always consists of 2 columns (i.e. a list of items and prices with total)
+ */
+.cn-c-key-value-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-bottom: size(2);
+}
+
+/**
+ * Full Width 
+ */
+.cn-c-key-value-table--full-width {
+  width: 100%;
+}
+
+/**
+ * Lined key value table 
+ */
+.cn-c-key-value-table--lined {
+  border-width: var(--cn-theme-border-width);
+  border-style: solid;
+  border-color: var(--cn-theme-color-border-subtle);
+}
+
+.cn-c-key-value-table__row {
+  .cn-c-key-value-table--lined & {
+    border-width: var(--cn-theme-border-width);
+    border-style: solid;
+    border-color: var(--cn-theme-color-border-subtle);
+  }
+}
+
+.cn-c-key-value-table__cell {
+  padding-bottom: size(2);
+}
+
+/**
+ * Key value table key
+ */
+.cn-c-key-value-table__key {
+  @include cn-theme-typography-body;
+  padding-top: size(1);
+  padding-bottom: size(1);
+  padding-right: size(2);
+  text-align: left;
+
+  .cn-c-key-value-table--lined & {
+    padding: size(1);
+    border-top-width: var(--cn-theme-border-width);
+    border-top-style: solid;
+    border-top-color: var(--cn-theme-color-border-subtle);
+    border-right-width: var(--cn-theme-border-width);
+    border-right-style: solid;
+    border-right-color: var(--cn-theme-color-border-subtle);
+  }
+
+  .cn-c-key-value-table--lg & {
+    padding-top: size(3);
+    padding-bottom: size(3);
+  }
+
+  .cn-c-key-value-table--sm & {
+    @include cn-theme-typography-body-sm;
+  }
+
+  /**
+     * Key value table key within key value table footer
+     */
+  .cn-c-key-value-table__footer & {
+    @include cn-theme-typography-body;
+    padding-bottom: 0;
+  }
+}
+
+/**
+ * Key value table value
+ */
+.cn-c-key-value-table__value {
+  padding-top: size(1);
+  padding-bottom: size(1);
+  padding-left: size(2);
+  text-align: right;
+
+  .cn-c-key-value-table--lined & {
+    padding: size(1);
+    border-top-width: var(--cn-theme-border-width);
+    border-top-style: solid;
+    border-top-color: var(--cn-theme-color-border-subtle);
+    border-right-width: var(--cn-theme-border-width);
+    border-right-style: solid;
+    border-right-color: var(--cn-theme-color-border-subtle);
+  }
+
+  .cn-c-key-value-table--lg & {
+    padding-top: size(3);
+    padding-bottom: size(3);
+  }
+
+  .cn-c-key-value-table--sm & {
+    @include cn-theme-typography-body-sm;
+  }
+
+  /**
+   * Key value table value within key value table footer
+   */
+  .cn-c-key-value-table__footer & {
+    @include cn-theme-typography-body-sm;
+    padding-bottom: 0;
+    border-top-width: var(--cn-theme-border-width);
+    border-top-style: solid;
+    border-top-color: var(--cn-theme-color-border-subtle);
+  }
+}

@@ -1,0 +1,79 @@
+import React, { Component } from 'react';
+import { Grid, GridItem, Section, Hr } from '../../../../src';
+import { TokenSpecimen } from '../../TokenSpecimen/TokenSpecimen';
+
+export class Tier2TypographyUsage extends Component {
+  render() {
+    return (
+      <div>
+        <Grid>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-display"
+            name="theme-typography-display"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-display-sm"
+            name="theme-typography-display-sm"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-display-lg"
+            name="theme-typography-display-lg"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-display-xl"
+            name="theme-typography-display-xl"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-headline"
+            name="theme-typography-headline"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-headline-lg"
+            name="theme-typography-headline-lg"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-title"
+            name="theme-typography-title"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-label"
+            name="theme-typography-label"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-label-sm"
+            name="theme-typography-label-sm"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-title"
+            specimenClassName="cn-u-theme-typography-label-lg"
+            name="theme-typography-label-lg"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-body"
+            specimenClassName="cn-u-theme-typography-body-text"
+            name="theme-typography-body-text"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-body"
+            specimenClassName="cn-u-theme-typography-footnote"
+            name="theme-typography-footnote"
+          ></TokenSpecimen>
+          <TokenSpecimen
+            variant="typography-body"
+            specimenClassName="cn-u-theme-typography-footnote-bold"
+            name="theme-typography-footnote-bold"
+          ></TokenSpecimen>
+        </Grid>
+      </div>
+    );
+  }
+}
