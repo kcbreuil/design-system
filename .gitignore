@@ -8,11 +8,6 @@
 
 # production
 /build
-_site
-dist
-storybook-static
-storybook
-storybook-components
 
 # Component CSS
 
@@ -36,9 +31,3 @@ yarn-error.log*
 /.vscode
 *.css
 *.css.map
-!prism.css
-!DesignTokens.css
-!Utilities.css
-!IconGrid.css
-/src/css/design-system.css
-/src/design-tokens/theme-1/tier-2-applications/_theme-overrides.scss

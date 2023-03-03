@@ -1,7 +1,6 @@
 import classnames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import { nanoid } from 'nanoid';
-import svg4everybody from 'svg4everybody';
 import icons from '../../icons/spritemap/spritemap.svg';
 
 export interface Props {
@@ -47,7 +46,6 @@ export const Icon: React.FC<Props> = ({
 
   useEffect(() => {
     setId(id || nanoid());
-    svg4everybody(); //Required to get IE to render icon sprites
   }, []);
 
   const componentClassName = classnames('cn-c-icon', className, {

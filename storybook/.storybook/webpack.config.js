@@ -32,7 +32,7 @@ module.exports = ({ config, mode }) => {
         },
         {
           test: /\/Icon\.js$/,
-          use: path.resolve(__dirname, './icon-component-loader.js'),
+          use: path.resolve(__dirname, '../icon-component-loader.js'),
         },
       ],
     },
