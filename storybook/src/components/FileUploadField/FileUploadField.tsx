@@ -275,7 +275,7 @@ export const FileUploadField = ({
         return <Icon name="chevron-down" />;
       case 'uploading':
         return (
-          <LoadingIndicator className="sparky-c-file-upload-field__loading-indicator" />
+          <LoadingIndicator className="cn-c-file-upload-field__loading-indicator" />
         );
 
       default:

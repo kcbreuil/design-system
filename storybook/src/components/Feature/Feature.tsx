@@ -22,10 +22,6 @@ export interface Props {
    * Color theme for the component. "inverted" theme is for use on dark backgrounds
    */
   inverted?: boolean;
-  /**
-   * Title heading text string
-   */
-  title?: string;
 }
 
 /**
@@ -36,7 +32,6 @@ export const Feature: React.FC<Props> = ({
   children,
   imgSrc,
   imgAlt,
-  title,
   inverted,
   ...other
 }) => {

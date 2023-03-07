@@ -231,7 +231,7 @@
   /**
      * First table cell inside a lined table
      */
-  .cn-c-table--lined &:first-child {
+  .cn-c-table--lined &:first-of-type {
     border-left: none;
   }
 
@@ -272,7 +272,7 @@
     > .cn-c-table__body
     > .cn-c-table__row
     > & {
-    &:first-child {
+    &:first-of-type {
       @media all and (max-width: $cn-bp-md) {
         @include cn-theme-typography-headline;
       }
@@ -351,7 +351,7 @@
 /**
  * Table header cell within a nested table
  */
-.cn-c-table .cn-c-table .cn-c-table__row:first-child th.cn-c-table__cell {
+.cn-c-table .cn-c-table .cn-c-table__row:first-of-type th.cn-c-table__cell {
   padding-top: 0;
 
   @media all and (min-width: $cn-bp-md) {

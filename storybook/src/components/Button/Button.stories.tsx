@@ -6,6 +6,10 @@ import { Button } from './Button';
 export default {
   title: 'Molecules/Buttons/Button',
   component: Button,
+  docs: { 
+    source: { type: 'dynamic' },
+    inlineStories: false,
+  }
 } as ComponentMeta<typeof Button>;
 
 const Template: ComponentStory<typeof Button> = args => <Button {...args} />;

@@ -41,7 +41,7 @@ export const Hero: React.FC<Props> = ({
     <div className={componentClassName} {...other}>
       <img className="cn-c-hero__img" src={imgSrc} alt={imgAlt} />
       <div className="cn-c-hero__inner">
-        <LayoutContainer className="cn-c-hero__layout-container">
+        <LayoutContainer className="cn-c-hero__layout-container" variant='narrow'>
           <div className="cn-c-hero__body">{children}</div>
         </LayoutContainer>
       </div>

@@ -80,9 +80,9 @@
  *    the most important action of a page.
  */
 .cn-c-button--primary {
-  border-color: var(--cn-theme-color-button-border-primary);
-  background-color: var(--cn-theme-color-button-primary-background);
-  color: var(--cn-theme-color-button-primary-content);
+  border-color: transparent;
+  background-color: cyan;
+  color: rgba(235,69,38,1);
 
   &:hover {
     background-color: var(--cn-theme-color-button-primary-background-hover);

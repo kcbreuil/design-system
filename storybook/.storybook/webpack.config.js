@@ -2,7 +2,6 @@ const path = require('path');
 const SVGSpritemapPlugin = require('svg-spritemap-webpack-plugin');
 
 module.exports = ({ config, mode }) => {
-  const cssRule = config.module.rules.find((r) => r.test.test('example.css'));
 
   return {
     ...config,

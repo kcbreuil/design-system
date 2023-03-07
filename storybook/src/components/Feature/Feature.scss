@@ -11,9 +11,10 @@
 .cn-c-feature {
   display: flex; /* 2 */
   flex-direction: column;
-  align-items: stretch;
-  background: var(--cn-theme-color-background-brand);
-  color: var(--cn-theme-color-content-knockout);
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--cn-theme-color-content-default);
   border-radius: var(--cn-theme-border-radius);
 
   @media all and (min-width: $cn-bp-md) {
@@ -28,7 +29,7 @@
  */
 .cn-c-feature__body {
   margin-bottom: size(4);
-  padding: size(4);
+  padding: size(4) 0;
 
   @media all and (min-width: $cn-bp-md) {
     display: flex;

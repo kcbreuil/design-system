@@ -142,7 +142,7 @@
      *    gaps when leading with a heading or other
      *    element that has a top margin
      */
-  > :first-child {
+  > :first-of-type {
     margin-top: 0; /* 1 */
   }
 
